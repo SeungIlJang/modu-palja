@@ -10,7 +10,7 @@ import YearPick from '../components/YearPick.vue'
 const data = computed(() => tojeongFor(currentResult.value, year.value))
 const reading = computed(() => data.value?.reading)
 const gwae = computed(() => data.value?.gwae)
-const pillar = p => `${STEMS[p.stem].hanja}${BRANCHES[p.branch].hanja}(${STEMS[p.stem].reading}${BRANCHES[p.branch].reading})`
+const pillar = p => `${STEMS[p.stem].hanja}${BRANCHES[p.branch].hanja} ${STEMS[p.stem].reading}${BRANCHES[p.branch].reading}`
 const sections = computed(() => reading.value ? [{ label: `${year.value}년 총운과 나에게 맞춘 한마디`, count: 1 }, { label: '열두 달 풀이', count: 12 }] : [])
 const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '가을', '가을', '겨울', '겨울', '겨울']
 </script>
@@ -68,15 +68,17 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
       </RewardGate>
 
       <details class="card calc-info">
-        <summary>괘는 이렇게 지었어요</summary>
+        <summary>내 괘 번호는 이렇게 나왔어요</summary>
+        <p class="hint">토정비결은 세 자리 숫자(괘)로 한 해를 봐요. 자리마다 정해진 셈법이 있어요.</p>
         <ul>
           <li>음력 생일: {{ data.birth.year }}년 {{ data.birth.leap ? '윤' : '' }}{{ data.birth.month }}월 {{ data.birth.day }}일</li>
-          <li>상괘 {{ gwae.upper }}: (세는 나이 {{ gwae.steps.upper.age }} + {{ year }}년 {{ pillar(gwae.steps.upper.pillar) }} 태세수 {{ gwae.steps.upper.number }}) ÷ 8의 나머지</li>
-          <li>중괘 {{ gwae.middle }}: ({{ year }}년 음력 {{ data.birth.month }}월 날수 {{ gwae.steps.middle.days }} + 월건 {{ pillar(gwae.steps.middle.pillar) }} 월건수 {{ gwae.steps.middle.number }}) ÷ 6의 나머지</li>
-          <li>하괘 {{ gwae.lower }}: (생일 {{ gwae.steps.lower.day }} + {{ year }}년 생일 일진 {{ pillar(gwae.steps.lower.pillar) }} 일진수 {{ gwae.steps.lower.number }}) ÷ 3의 나머지</li>
-          <li>나머지가 0이면 8·6·3으로 봐요.</li>
+          <li><b>첫째 자리 {{ gwae.upper }}</b> · 세는 나이 {{ gwae.steps.upper.age }} + {{ year }}년({{ pillar(gwae.steps.upper.pillar) }})의 수 {{ gwae.steps.upper.number }} = {{ gwae.steps.upper.age + gwae.steps.upper.number }}, 8로 나누고 남은 수</li>
+          <li><b>둘째 자리 {{ gwae.middle }}</b> · {{ year }}년 음력 {{ data.birth.month }}월의 날수 {{ gwae.steps.middle.days }} + 그달({{ pillar(gwae.steps.middle.pillar) }})의 수 {{ gwae.steps.middle.number }} = {{ gwae.steps.middle.days + gwae.steps.middle.number }}, 6으로 나누고 남은 수</li>
+          <li><b>셋째 자리 {{ gwae.lower }}</b> · 생일 {{ gwae.steps.lower.day }} + {{ year }}년 생일날({{ pillar(gwae.steps.lower.pillar) }})의 수 {{ gwae.steps.lower.number }} = {{ gwae.steps.lower.day + gwae.steps.lower.number }}, 3으로 나누고 남은 수</li>
+          <li>남은 수가 0이면 나눈 수(8·6·3)를 그대로 써요.</li>
+          <li>해·달·날마다 붙는 수는 옛 토정비결 셈법에 전해지는 값이에요.</li>
           <li v-for="note in gwae.notes" :key="note">{{ note }}</li>
-          <li>괘 상징: 상괘 {{ reading.symbols.upper.hanja }}({{ reading.symbols.upper.reading }}, {{ reading.symbols.upper.image }}) · 중괘 {{ reading.symbols.middle.name }} · 하괘 {{ reading.symbols.lower.hanja }}({{ reading.symbols.lower.name }})</li>
+          <li>세 자리의 뜻: 첫째 {{ reading.symbols.upper.hanja }}({{ reading.symbols.upper.reading }}) {{ reading.symbols.upper.image }} · 둘째 {{ reading.symbols.middle.name }} · 셋째 {{ reading.symbols.lower.hanja }}({{ reading.symbols.lower.name }})</li>
         </ul>
       </details>
     </template>
