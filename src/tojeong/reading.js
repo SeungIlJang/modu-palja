@@ -7,6 +7,7 @@ import part34 from './data/readings-34.json' with { type: 'json' }
 import part56 from './data/readings-56.json' with { type: 'json' }
 import part78 from './data/readings-78.json' with { type: 'json' }
 import { ELEMENTS, generates, controls } from '../calendar/ganzhi.js'
+import { sayYear } from '../utils/fortuneYear.js'
 
 export const READINGS = { ...part12, ...part34, ...part56, ...part78 }
 export const QUOTE_SOURCE = quotes.source
@@ -34,8 +35,9 @@ export function ageLine(age) {
   return '서두를 일보다 즐길 일을 고르는 해로 삼아 보세요.'
 }
 
-// gwae: computeTojeong 결과. person: { dayElement, birthMonth }
-export function tojeongReading(gwae, { dayElement = null, birthMonth = null } = {}) {
+// gwae: computeTojeong 결과. person: { dayElement, birthMonth }. year: 보는 해(주면 문장 속 '올해'를 그 해로 바꾼다).
+export function tojeongReading(gwae, { dayElement = null, birthMonth = null, year = null, now = new Date() } = {}) {
+  const say = line => year ? sayYear(line, year, now) : line
   const text = READINGS[gwae.code]
   if (!text) throw new Error(`풀이가 없는 괘: ${gwae.code}`)
   const quote = quotes.quotes[gwae.code] ?? null
@@ -47,10 +49,10 @@ export function tojeongReading(gwae, { dayElement = null, birthMonth = null } = 
     title: text.title,
     tone: text.tone,
     toneLabel: TONE_LABELS[text.tone],
-    summary: text.summary,
-    advice: text.advice,
-    personal: [elementLine(dayElement, upper.element), ageLine(gwae.age)].filter(Boolean),
-    months: text.months.map((line, i) => ({ month: i + 1, text: line, birthMonth: birthMonth === i + 1 })),
+    summary: say(text.summary),
+    advice: say(text.advice),
+    personal: [elementLine(dayElement, upper.element), ageLine(gwae.age)].filter(Boolean).map(say),
+    months: text.months.map((line, i) => ({ month: i + 1, text: say(line), birthMonth: birthMonth === i + 1 })),
     quote: quote && { ...quote, source: quotes.source.title, url: quotes.source.url },
     basis: quote ? `원문 · 필사본 ${quote.page}쪽` : '원문 인용 없이 괘의 원리로 새로 씀',
     symbols: { upper, middle, lower },

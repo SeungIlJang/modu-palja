@@ -67,7 +67,7 @@ const shareImage = () => run(async () => {
 <template>
   <section class="card share-box">
     <span class="eyebrow">공유하기</span>
-    <p class="hint">칭호, 일간, 오행 개수, 올해 한 줄만 보내요. 생년월일과 여덟 글자는 담지 않아요.</p>
+    <p class="hint">칭호, 일간, 오행 개수, 그해 운 한 줄만 보내요. 생년월일과 여덟 글자는 담지 않아요.</p>
     <button class="button primary" type="button" :disabled="sharing" @click="shareImage">이미지로 공유</button>
     <button class="button secondary" type="button" :disabled="sharing" @click="shareLink">링크로 공유</button>
     <p v-if="status" class="hint" role="status">{{ status }}</p>

@@ -3,8 +3,9 @@ import { computed } from 'vue'
 import ElementBars from '../components/ElementBars.vue'
 import QuoteBlock from '../components/QuoteBlock.vue'
 import RewardGate from '../components/RewardGate.vue'
+import YearPick from '../components/YearPick.vue'
 import { lockedSections, sajuReading } from '../saju/reading.js'
-import { currentResult, tenGodCounts } from '../services/sajuResult.js'
+import { currentResult, fortuneYearName, tenGodCounts, thisYear } from '../services/sajuResult.js'
 
 const result = currentResult
 const groups = computed(() => result.value && !result.value.error ? tenGodCounts(result.value) : [])
@@ -48,7 +49,7 @@ const daeunNote = computed(() => {
         </div>
       </section>
       <section class="card">
-        <h2>대운과 올해 운 풀이</h2>
+        <h2>대운과 {{ fortuneYearName }} 운 풀이</h2>
         <QuoteBlock :quote="reading.luckQuote" />
         <div v-if="reading.daeun" class="reading-row">
           <b>지금 대운 {{ reading.daeun.period.name }}({{ reading.daeun.period.reading }}) · {{ reading.daeun.god.reading }}({{ reading.daeun.god.hanja }})의 10년</b>
@@ -113,13 +114,14 @@ const daeunNote = computed(() => {
           <span>만 {{ period.age }}세 · {{ period.year }}년~</span>
           <b lang="zh-Hant">{{ period.name }}</b>
           <span>{{ period.reading }} · {{ period.stem.tenGod.reading }}/{{ period.branch.tenGod.reading }}</span>
-          <small v-if="period.order === result.currentDaeun?.order">지금 지나는 대운</small>
+          <small v-if="period.order === result.currentDaeun?.order">{{ result.seun.year === thisYear() ? '지금' : `${result.seun.year}년에` }} 지나는 대운</small>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>올해 운 · {{ result.seun.year }}년</h2>
+      <h2>{{ fortuneYearName }} 운 · {{ result.seun.year }}년</h2>
+      <YearPick />
       <p class="seun-line"><b lang="zh-Hant">{{ result.seun.name }}</b> {{ result.seun.reading }}년</p>
       <ul class="plain-list">
         <li>천간 {{ result.seun.stem.hanja }}({{ result.seun.stem.reading }}): 나에게 {{ result.seun.stem.tenGod.reading }}, {{ result.seun.stem.tenGod.meaning }}</li>

@@ -43,14 +43,14 @@ export function computeTojeong(birth, target) {
   const upper = remainder(age + taeseNumber(taese), 8)
 
   // 윤달생은 같은 숫자의 평달로 본다(앱 규칙).
-  if (birth.leap) notes.push(`윤${month}월생이라 올해 ${month}월로 계산했어요.`)
+  if (birth.leap) notes.push(`윤${month}월생이라 그해 ${month}월로 계산했어요.`)
   const days = lunarMonthLength(target, month, false)
   const wolgeon = monthPillar(target, month)
   const middle = remainder(days + wolgeonNumber(wolgeon), 6)
 
   // 올해 생월에 그 날이 없으면(30일생, 작은달) 그달 마지막 날로 본다(앱 규칙).
   const usedDay = Math.min(day, days)
-  if (usedDay !== day) notes.push(`올해 음력 ${month}월은 ${days}일까지라 ${usedDay}일의 일진으로 계산했어요.`)
+  if (usedDay !== day) notes.push(`그해 음력 ${month}월은 ${days}일까지라 ${usedDay}일의 일진으로 계산했어요.`)
   const solar = lunarToSolar(target, month, usedDay, false)
   const iljin = dayPillar(solar.year, solar.month, solar.day)
   const lower = remainder(day + iljinNumber(iljin), 3)

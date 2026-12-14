@@ -4,8 +4,9 @@ import { ELEMENTS } from '../calendar/ganzhi.js'
 import PillarBoard from '../components/PillarBoard.vue'
 import QuoteBlock from '../components/QuoteBlock.vue'
 import ShareButton from '../components/ShareButton.vue'
+import YearPick from '../components/YearPick.vue'
 import { sajuReading } from '../saju/reading.js'
-import { currentResult } from '../services/sajuResult.js'
+import { currentResult, fortuneYearName } from '../services/sajuResult.js'
 import { saveCurrent, store } from '../stores/people.js'
 
 const result = currentResult
@@ -51,7 +52,8 @@ const reading = computed(() => result.value && !result.value.error ? sajuReading
     </section>
 
     <section class="card year-summary">
-      <span class="eyebrow">올해의 한 줄 · {{ result.seun.year }}년</span>
+      <span class="eyebrow">{{ fortuneYearName }}의 한 줄 · {{ result.seun.year }}년</span>
+      <YearPick />
       <h2>{{ result.seun.name }}({{ result.seun.reading }})년은 나에게 {{ result.seun.stem.tenGod.reading }}({{ result.seun.stem.tenGod.hanja }})의 해예요.</h2>
       <p class="hint">{{ result.seun.stem.tenGod.reading }}: {{ result.seun.stem.tenGod.meaning }}. 해의 기운은 그해 입춘부터 바뀌어요.</p>
     </section>
@@ -59,12 +61,12 @@ const reading = computed(() => result.value && !result.value.error ? sajuReading
     <div class="entry-list">
       <router-link class="entry-card" to="/saju">
         <span class="entry-icon" aria-hidden="true">木</span>
-        <span><b>사주 자세히</b><small>오행 분포 · 십성 · 대운 · 올해 운</small></span>
+        <span><b>사주 자세히</b><small>오행 분포 · 십성 · 대운 · {{ fortuneYearName }} 운</small></span>
         <span aria-hidden="true">→</span>
       </router-link>
       <router-link class="entry-card" to="/tojeong">
         <span class="entry-icon" aria-hidden="true">卦</span>
-        <span><b>토정비결</b><small>올해의 괘와 열두 달 운세</small></span>
+        <span><b>토정비결</b><small>{{ fortuneYearName }}의 괘와 열두 달 운세</small></span>
         <span aria-hidden="true">→</span>
       </router-link>
     </div>

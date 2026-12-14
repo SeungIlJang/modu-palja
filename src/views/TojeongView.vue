@@ -1,13 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { STEMS, BRANCHES } from '../calendar/ganzhi.js'
-import { currentResult, thisYear } from '../services/sajuResult.js'
+import { currentResult, fortuneYear as year, fortuneYearName } from '../services/sajuResult.js'
 import { tojeongFor } from '../services/tojeongResult.js'
 import { QUOTE_SOURCE } from '../tojeong/reading.js'
 import RewardGate from '../components/RewardGate.vue'
+import YearPick from '../components/YearPick.vue'
 
-const year = ref(thisYear())
-const years = computed(() => [thisYear() - 1, thisYear(), thisYear() + 1])
 const data = computed(() => tojeongFor(currentResult.value, year.value))
 const reading = computed(() => data.value?.reading)
 const gwae = computed(() => data.value?.gwae)
@@ -20,14 +19,10 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
   <div class="page tojeong-page">
     <div class="page-heading">
       <span class="eyebrow">{{ currentResult?.name }}의 토정비결</span>
-      <h1>{{ year }}년 한 해의 괘</h1>
+      <h1>{{ fortuneYearName === '신년' ? '신년 ' : '' }}{{ year }}년 한 해의 괘</h1>
     </div>
 
-    <div class="segmented year-pick" role="radiogroup" aria-label="볼 해">
-      <button v-for="y in years" :key="y" type="button" role="radio" :aria-checked="y === year" :class="{ active: y === year }" @click="year = y">
-        {{ y === thisYear() ? '올해' : y < thisYear() ? '작년' : '내년' }} {{ y }}
-      </button>
-    </div>
+    <YearPick />
 
     <p v-if="data?.error" class="card state-card" role="alert">{{ data.error }}</p>
     <template v-else-if="reading">
@@ -77,8 +72,8 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
         <ul>
           <li>음력 생일: {{ data.birth.year }}년 {{ data.birth.leap ? '윤' : '' }}{{ data.birth.month }}월 {{ data.birth.day }}일</li>
           <li>상괘 {{ gwae.upper }}: (세는 나이 {{ gwae.steps.upper.age }} + {{ year }}년 {{ pillar(gwae.steps.upper.pillar) }} 태세수 {{ gwae.steps.upper.number }}) ÷ 8의 나머지</li>
-          <li>중괘 {{ gwae.middle }}: (올해 음력 {{ data.birth.month }}월 날수 {{ gwae.steps.middle.days }} + 월건 {{ pillar(gwae.steps.middle.pillar) }} 월건수 {{ gwae.steps.middle.number }}) ÷ 6의 나머지</li>
-          <li>하괘 {{ gwae.lower }}: (생일 {{ gwae.steps.lower.day }} + 올해 생일 일진 {{ pillar(gwae.steps.lower.pillar) }} 일진수 {{ gwae.steps.lower.number }}) ÷ 3의 나머지</li>
+          <li>중괘 {{ gwae.middle }}: ({{ year }}년 음력 {{ data.birth.month }}월 날수 {{ gwae.steps.middle.days }} + 월건 {{ pillar(gwae.steps.middle.pillar) }} 월건수 {{ gwae.steps.middle.number }}) ÷ 6의 나머지</li>
+          <li>하괘 {{ gwae.lower }}: (생일 {{ gwae.steps.lower.day }} + {{ year }}년 생일 일진 {{ pillar(gwae.steps.lower.pillar) }} 일진수 {{ gwae.steps.lower.number }}) ÷ 3의 나머지</li>
           <li>나머지가 0이면 8·6·3으로 봐요.</li>
           <li v-for="note in gwae.notes" :key="note">{{ note }}</li>
           <li>괘 상징: 상괘 {{ reading.symbols.upper.hanja }}({{ reading.symbols.upper.reading }}, {{ reading.symbols.upper.image }}) · 중괘 {{ reading.symbols.middle.name }} · 하괘 {{ reading.symbols.lower.hanja }}({{ reading.symbols.lower.name }})</li>

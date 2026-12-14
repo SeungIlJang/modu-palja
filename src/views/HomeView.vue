@@ -6,6 +6,7 @@ import { normalizeDate } from '../calendar/saju.js'
 import { REGIONS } from '../calendar/solarTime.js'
 import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
+import { fortuneYearName } from '../services/sajuResult.js'
 
 const router = useRouter()
 // The form edits its own copy; the result changes only when the form is sent.
@@ -44,7 +45,7 @@ function startOver() {
     <section class="hero">
       <span class="eyebrow">오래된 이야기를 오늘의 말로</span>
       <h1>모두의 팔자<span>아이고내팔자야</span></h1>
-      <p>태어난 날을 넣으면 사주 여덟 글자와 올해의 흐름을 펼쳐 드려요.</p>
+      <p>태어난 날을 넣으면 사주 여덟 글자와 {{ fortuneYearName === '신년' ? '새해' : fortuneYearName === '내년' ? '내년' : '올해' }}의 흐름을 펼쳐 드려요.</p>
       <img class="hero-art" :src="`${BASE}assets/book-pattern.svg`" alt="">
     </section>
 

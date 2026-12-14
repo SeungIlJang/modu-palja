@@ -1,17 +1,22 @@
 // The result being looked at: computed from the current birth details and the calculation settings.
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { computeSaju } from '../calendar/saju.js'
 import { ELEMENTS } from '../calendar/ganzhi.js'
 import { REGIONS } from '../calendar/solarTime.js'
 import { calculationOptions, displayName, store } from '../stores/people.js'
 import { dateLabel, timeLabel } from '../utils/birthInput.js'
+import { defaultFortuneYear, yearName } from '../utils/fortuneYear.js'
 
 export const thisYear = () => new Date().getFullYear()
+
+// 지금 보고 있는 해. 앱을 켤 때마다 시기에 맞는 기본값으로 시작한다(12월부터는 신년).
+export const fortuneYear = ref(defaultFortuneYear())
+export const fortuneYearName = computed(() => yearName(fortuneYear.value))
 
 export const currentResult = computed(() => {
   if (!store.current) return null
   const { input } = store.current
-  const result = computeSaju(input, calculationOptions(store.settings, input), { targetYear: thisYear() })
+  const result = computeSaju(input, calculationOptions(store.settings, input), { targetYear: fortuneYear.value })
   if (result.error) return { error: result.error }
   return { ...result, name: displayName(input), summary: summarize(result, input, store.settings) }
 })

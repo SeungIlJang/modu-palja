@@ -11,7 +11,7 @@ export function tojeongFor(result, target) {
   if (!birth) return { error: '음력 날짜를 찾지 못했어요.' }
   try {
     const gwae = computeTojeong(birth, target)
-    return { birth, gwae, reading: tojeongReading(gwae, { dayElement: result.dayMaster.element, birthMonth: birth.month }) }
+    return { birth, gwae, reading: tojeongReading(gwae, { dayElement: result.dayMaster.element, birthMonth: birth.month, year: target }) }
   } catch (error) {
     return { error: error.message }
   }
