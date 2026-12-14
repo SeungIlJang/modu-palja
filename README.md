@@ -29,7 +29,9 @@ Vite 8은 Node.js 20.19 이상 또는 22.12 이상을 요구합니다.
 - **OTA 업데이트**: 앱이 켜질 때 사이트의 `ota/latest.json`을 읽어 새 웹 번들을 받아요(@capgo/capacitor-updater, 자동 업데이트 끔). 배포는 `.github/workflows/deploy.yml`.
 - **글꼴**: Noto Sans/Serif KR을 앱이 쓰는 글자(2,805자)로 잘라 33MB → 1.1MB. 글이 바뀌면 `npm run fonts`(fonttools 필요)를 다시 돌려요. 원본은 `fonts-src/`.
 
-아직 없는 것: Android/iOS 네이티브 프로젝트(아래 "직접 해야 하는 일").
+- **네이티브 프로젝트**: `android/`, `ios/`(Swift Package Manager라 CocoaPods 불필요). 세로 화면 고정, 아이콘·스플래시는 `resources/`에서 생성. 광고 플러그인은 AdMob ID를 받기 전까지 빼 둠.
+
+아직 확인 못 한 것: 실제 기기·에뮬레이터 실행(이 PC에 Android SDK가 없음), iOS 빌드(맥 필요).
 
 ## 모두의 인성측정에서 가져온 코드
 
@@ -48,7 +50,7 @@ Vite 8은 Node.js 20.19 이상 또는 22.12 이상을 요구합니다.
 
 ## 직접 해야 하는 일
 
-1. **Node.js 22 이상 설치**: Capacitor CLI가 Node 22를 요구해서 이 PC(20.16)에서는 `npx cap add android`가 막혀요. 설치 후 `npm run build && npx cap add android`(맥에서는 `npx cap add ios`).
+1. **네이티브 명령은 Node 22로**: Capacitor CLI가 Node 22를 요구해요. nvm의 22.18로 `npm run build && npx cap sync`를 돌려요. 앱 빌드에는 Android Studio(SDK)가, iOS 빌드에는 맥의 Xcode가 필요해요.
 2. **AdMob**: 앱 ID와 보상형 광고 단위 ID(Android, iOS)를 발급받아 알려 주세요. 받으면 `package.json`의 `ads`에 넣고, `capacitor.config.ts`의 `includePlugins`에 `@capacitor-community/admob`을 더하고, AndroidManifest.xml·Info.plist에 앱 ID를 넣어요. 그 전에는 광고 없이 풀이가 바로 열려요.
 3. **GitHub 저장소와 Pages**: `package.json`의 `homepage`를 `https://seungiljang.github.io/modu-palja/`로 두었어요. 다른 주소면 알려 주세요. 공유 링크와 OTA가 이 주소를 써요.
 4. **스토어 등록**: 플레이 콘솔·앱스토어 커넥트 등록, 개인정보처리방침 URL(입력 정보는 기기에만 저장, 광고 SDK는 광고 식별자를 쓸 수 있음).
