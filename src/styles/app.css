@@ -1354,8 +1354,8 @@ input[type=number],input[type=text],.field-label input,select {
   border-radius:var(--length-8);
 }
 .quote p { margin:0 0 var(--length-4); }
-.quote-hanja { font-size:1.35em; letter-spacing:.08em; font-weight:700; }
-.quote-reading { color:var(--muted); }
+.quote-hanja { font-size:1.35em; letter-spacing:.08em; font-weight:700; line-height:2; }
+.quote-hanja rt { letter-spacing:0; }
 .quote footer { font-size:var(--font-small); color:var(--muted); overflow-wrap:anywhere; }
 .quote footer a { color:inherit; }
 .basis-note {
@@ -1437,3 +1437,9 @@ input[type=number],input[type=text],.field-label input,select {
 /* 대운 칸: 나이와 연도를 두 줄로. 연도 범위는 끊기지 않게 한 줄로 둔다. */
 .decade .decade-age { font-weight:700; }
 .decade .decade-years { color:var(--muted); white-space:nowrap; }
+
+/* 도장과 동그란 아이콘 속 한자도 위에 읽기를 단다. 상자 안에 들어가게 줄 간격을 좁힌다. */
+.seal .hanja-text, .entry-icon .hanja-text { line-height:1.15; }
+.seal .hanja-text { font-family:'Noto Serif KR',serif; font-size:var(--font-body); }
+.seal .hanja-text rt, .entry-icon .hanja-text rt { color:inherit; opacity:.85; }
+.entry-icon .hanja-text { font-size:var(--length-24); }

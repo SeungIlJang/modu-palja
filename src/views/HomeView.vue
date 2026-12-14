@@ -7,6 +7,7 @@ import { REGIONS } from '../calendar/solarTime.js'
 import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
 import { MAX_TOPICS, TOPICS, toggleTopic, topicsOf } from '../saju/topics.js'
+import HanjaText from '../components/HanjaText.vue'
 
 const router = useRouter()
 // The form edits its own copy; the result changes only when the form is sent.
@@ -56,7 +57,7 @@ function startOver() {
     </section>
 
     <router-link v-if="last" class="entry-card" to="/result">
-      <span class="entry-icon" aria-hidden="true">命</span>
+      <span class="entry-icon" aria-hidden="true"><HanjaText text="命" reading="명" /></span>
       <span><b>{{ last.name }}의 팔자 다시 보기</b><small>{{ last.date }}</small></span>
       <span aria-hidden="true">→</span>
     </router-link>

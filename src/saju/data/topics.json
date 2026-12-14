@@ -1,12 +1,12 @@
 {
   "_note": "가장 궁금한 것(주제)별 그해 풀이. 그해 천간이 일간에게 어떤 십성인지로 고른다. 글은 모두 이 앱이 새로 썼다(docs/READINGS.md). 건강·수명은 다루지 않는다.",
   "topics": [
-    { "key": "money", "label": "재물", "icon": "財" },
-    { "key": "work", "label": "직장", "icon": "職" },
-    { "key": "love", "label": "연애", "icon": "緣" },
-    { "key": "move", "label": "이사", "icon": "家" },
-    { "key": "study", "label": "공부", "icon": "學" },
-    { "key": "people", "label": "인간관계", "icon": "人" }
+    { "key": "money", "label": "재물", "icon": "財", "iconReading": "재" },
+    { "key": "work", "label": "직장", "icon": "職", "iconReading": "직" },
+    { "key": "love", "label": "연애", "icon": "緣", "iconReading": "연" },
+    { "key": "move", "label": "이사", "icon": "家", "iconReading": "가" },
+    { "key": "study", "label": "공부", "icon": "學", "iconReading": "학" },
+    { "key": "people", "label": "인간관계", "icon": "人", "iconReading": "인" }
   ],
   "texts": {
     "money": {

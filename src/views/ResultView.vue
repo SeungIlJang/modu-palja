@@ -46,7 +46,7 @@ const topics = computed(() => result.value && !result.value.error ? topicReading
       <div v-for="topic in topics" :key="topic.key" class="topic-block">
         <div class="section-head">
           <h2>{{ topic.year }}년 {{ topic.label }}운</h2>
-          <span class="seal" aria-hidden="true" lang="zh-Hant">{{ topic.icon }}</span>
+          <span class="seal" aria-hidden="true"><HanjaText :text="topic.icon" :reading="topic.iconReading" /></span>
         </div>
         <p>{{ topic.text }}</p>
       </div>
@@ -76,12 +76,12 @@ const topics = computed(() => result.value && !result.value.error ? topicReading
 
     <div class="entry-list">
       <router-link class="entry-card" to="/saju">
-        <span class="entry-icon" aria-hidden="true">木</span>
+        <span class="entry-icon" aria-hidden="true"><HanjaText text="木" reading="목" /></span>
         <span><b>사주 자세히</b><small>오행 분포 · 십성 · 대운 · {{ fortuneYearName }} 운</small></span>
         <span aria-hidden="true">→</span>
       </router-link>
       <router-link class="entry-card" to="/tojeong">
-        <span class="entry-icon" aria-hidden="true">卦</span>
+        <span class="entry-icon" aria-hidden="true"><HanjaText text="卦" reading="괘" /></span>
         <span><b>토정비결</b><small>{{ fortuneYearName }}의 괘와 열두 달 운세</small></span>
         <span aria-hidden="true">→</span>
       </router-link>

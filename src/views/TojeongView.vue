@@ -6,6 +6,7 @@ import { tojeongFor } from '../services/tojeongResult.js'
 import { QUOTE_SOURCE } from '../tojeong/reading.js'
 import RewardGate from '../components/RewardGate.vue'
 import YearPick from '../components/YearPick.vue'
+import HanjaText from '../components/HanjaText.vue'
 
 const data = computed(() => tojeongFor(currentResult.value, year.value))
 const reading = computed(() => data.value?.reading)
@@ -29,7 +30,7 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
       <section class="card gwae-card">
         <div class="section-head">
           <span class="eyebrow">{{ reading.code }}괘 · {{ reading.toneLabel }}</span>
-          <span class="seal" aria-hidden="true">卦</span>
+          <span class="seal" aria-hidden="true"><HanjaText text="卦" reading="괘" /></span>
         </div>
         <h2>{{ reading.title }}</h2>
         <div class="tone-meter" :aria-label="`운의 세기 5칸 중 ${reading.tone}칸`">
@@ -37,8 +38,7 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
         </div>
 
         <blockquote v-if="reading.quote" class="quote">
-          <p class="quote-hanja" lang="zh-Hant">{{ reading.quote.text }}</p>
-          <p class="quote-reading">{{ reading.quote.reading }}</p>
+          <p class="quote-hanja"><HanjaText :text="reading.quote.text" :reading="reading.quote.reading" /></p>
           <p>{{ reading.quote.meaning }}</p>
           <footer>{{ reading.basis }} · <a :href="reading.quote.url" target="_blank" rel="noopener">{{ QUOTE_SOURCE.title }}</a></footer>
         </blockquote>
