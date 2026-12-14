@@ -1,4 +1,6 @@
 <script setup>
+// 앱 안에서도 늘 같은 공개 주소를 열도록 사이트 주소로 연다.
+const privacyUrl = `${__SITE_URL__}privacy.html`
 import { DEFAULT_SETTINGS, store } from '../stores/people.js'
 import VersionLine from '../components/VersionLine.vue'
 
@@ -50,6 +52,7 @@ const resetCalculation = () => Object.assign(store.settings, {
       <h2>자료와 라이선스</h2>
       <p>만세력은 천문 계산으로 만들고 한국천문연구원 자료로 대조했어요. 사용한 자료와 오픈소스의 출처는 아래에 있어요.</p>
       <router-link class="text-link" to="/licenses">사용한 자료 보기 →</router-link>
+      <a class="text-link" :href="privacyUrl" target="_blank" rel="noopener">개인정보처리방침 →</a>
     </section>
 
     <p class="footnote">이 앱은 전통 문화를 재미로 살펴보는 오락용 서비스예요. 운세는 과학적 근거가 있는 예측이 아니며, 중요한 결정을 대신하지 않아요. 입력한 정보는 이 기기에만 저장돼요.</p>
