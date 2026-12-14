@@ -121,7 +121,7 @@ function startOver() {
         <p class="hint">대운(10년 단위 흐름)이 흐르는 방향을 정할 때만 써요.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="topic">
         <legend>가장 알고 싶은 것 <small class="legend-note">선택</small></legend>
         <div class="topic-pick" role="radiogroup" aria-label="가장 알고 싶은 것">
           <button v-for="topic in TOPICS" :key="topic.key" type="button" role="radio" :aria-checked="form.topic === topic.key" :class="{ active: form.topic === topic.key }" @click="pickTopic(topic.key)">{{ topic.label }}</button>

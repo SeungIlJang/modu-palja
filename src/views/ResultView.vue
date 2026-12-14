@@ -49,7 +49,7 @@ const topic = computed(() => result.value && !result.value.error ? topicReading(
       <h2>{{ topic.year }}년 {{ topic.label }}운</h2>
       <p>{{ topic.text }}</p>
       <p class="hint">{{ topic.year }}년의 천간이 나에게 {{ topic.god.reading }}({{ topic.god.hanja }}), 곧 {{ topic.god.meaning }}의 기운이라 이렇게 풀었어요. 풀이 글은 이 앱이 새로 썼어요.</p>
-      <router-link class="text-link" to="/">다른 것 골라 보기 →</router-link>
+      <router-link class="text-link" to="/#topic">다른 것 골라 보기 →</router-link>
     </section>
 
     <section class="card day-reading">
