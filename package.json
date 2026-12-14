@@ -3,8 +3,31 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview --host 0.0.0.0" },
-  "dependencies": { "@capacitor/android": "^8.6.3", "@capacitor/core": "^8.6.3", "@capacitor/ios": "^8.6.3", "vue": "^3.5.13", "vue-router": "^4.5.0" },
-  "devDependencies": { "@capacitor/assets": "^4.0.0", "@capacitor/cli": "^8.6.3", "@vitejs/plugin-vue": "^6.0.11", "typescript": "^5.9.3", "vite": "^8.3.8" },
-  "engines": { "node": ">=22.12.0" }
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "build:calendar": "node scripts/build-calendar.mjs",
+    "fetch:kasi": "node scripts/fetch-kasi.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "korean-lunar-calendar": "^0.4.0",
+    "lunar-javascript": "^1.7.9",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }
