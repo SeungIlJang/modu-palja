@@ -34,3 +34,16 @@ test('changing the topic does not lock readings that were already opened', () =>
   const input = { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female' }
   assert.equal(personKey({ ...input, topic: 'money' }), personKey({ ...input, topic: 'love' }))
 })
+
+test('up to two topics can be picked; a third replaces the one picked first', async () => {
+  const { toggleTopic, topicsOf, topicReadings } = await import('../src/saju/topics.js')
+  assert.deepEqual(toggleTopic([], 'money'), ['money'])
+  assert.deepEqual(toggleTopic(['money'], 'love'), ['money', 'love'])
+  assert.deepEqual(toggleTopic(['money', 'love'], 'move'), ['love', 'move'])
+  assert.deepEqual(toggleTopic(['money', 'love'], 'money'), ['love'])
+  assert.deepEqual(topicsOf({ topic: 'work' }), ['work'], 'an entry saved before the change still reads')
+  assert.deepEqual(topicsOf({ topics: ['money', 'x', 'love', 'move'] }), ['money', 'love'])
+  assert.deepEqual(topicsOf({}), [])
+  const input = { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female', region: 'seoul' }
+  assert.deepEqual(topicReadings(computeSaju(input, undefined, { targetYear: 2027 }), ['money', 'love']).map(t => t.key), ['money', 'love'])
+})

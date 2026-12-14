@@ -7,13 +7,17 @@ import { REGIONS } from '../calendar/solarTime.js'
 import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
 import { fortuneYearName } from '../services/sajuResult.js'
-import { TOPICS } from '../saju/topics.js'
+import { MAX_TOPICS, TOPICS, toggleTopic, topicsOf } from '../saju/topics.js'
 
 const router = useRouter()
 // The form edits its own copy; the result changes only when the form is sent.
-const form = reactive({ ...emptyInput(), ...(store.current ? copyInput(store.current.input) : {}) })
-// 가장 궁금한 것은 하나만 고르고, 다시 누르면 고르지 않은 상태로 돌아간다.
-const pickTopic = key => { form.topic = form.topic === key ? '' : key }
+const form = reactive(withTopics({ ...emptyInput(), ...(store.current ? copyInput(store.current.input) : {}) }))
+// 예전에 저장한 입력(topic 하나)도 목록으로 바꿔 읽는다.
+function withTopics(input) {
+  const { topic, ...rest } = input
+  return { ...rest, topics: topicsOf(input) }
+}
+const pickTopic = key => { form.topics = toggleTopic(form.topics, key) }
 const error = ref('')
 const knowsTime = computed({
   get: () => form.hour !== null,
@@ -122,11 +126,11 @@ function startOver() {
       </fieldset>
 
       <fieldset id="topic">
-        <legend>가장 알고 싶은 것 <small class="legend-note">선택</small></legend>
-        <div class="topic-pick" role="radiogroup" aria-label="가장 알고 싶은 것">
-          <button v-for="topic in TOPICS" :key="topic.key" type="button" role="radio" :aria-checked="form.topic === topic.key" :class="{ active: form.topic === topic.key }" @click="pickTopic(topic.key)">{{ topic.label }}</button>
+        <legend>가장 알고 싶은 것 <small class="legend-note">선택 · {{ MAX_TOPICS }}개까지</small></legend>
+        <div class="topic-pick" role="group" :aria-label="`가장 알고 싶은 것, ${MAX_TOPICS}개까지`">
+          <button v-for="topic in TOPICS" :key="topic.key" type="button" role="checkbox" :aria-checked="form.topics.includes(topic.key)" :class="{ active: form.topics.includes(topic.key) }" @click="pickTopic(topic.key)">{{ topic.label }}</button>
         </div>
-        <p class="hint">고르면 결과 화면 맨 위에 그해 풀이를 먼저 보여 드려요. 다시 누르면 선택이 풀려요.</p>
+        <p class="hint">{{ MAX_TOPICS }}개까지 고를 수 있어요({{ form.topics.length }}/{{ MAX_TOPICS }}). 고르면 결과 화면 맨 위에 그해 풀이를 먼저 보여 드려요. 다시 누르면 빠지고, 다 찬 뒤 새로 누르면 먼저 고른 것이 빠져요.</p>
       </fieldset>
 
       <label class="field-label">별명 <small>선택 · 화면에만 보여요</small>

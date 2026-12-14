@@ -1427,7 +1427,9 @@ input[type=number],input[type=text],.field-label input,select {
 }
 .topic-pick button:focus-visible { outline:var(--length-3) solid var(--accent); outline-offset:var(--length-2); }
 .legend-note { color:var(--muted); font-weight:400; font-size:var(--font-small); }
-.topic-card h2 { margin:var(--length-6) 0; }
+.topic-card h2 { margin:0; }
+.topic-block { margin-top:var(--length-12); }
+.topic-block + .topic-block { padding-top:var(--length-12); border-top:var(--length-1) solid var(--line); }
 
 /* 대운 칸: 나이와 연도를 두 줄로. 연도 범위는 끊기지 않게 한 줄로 둔다. */
 .decade .decade-age { font-weight:700; }

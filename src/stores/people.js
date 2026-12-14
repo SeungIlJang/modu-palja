@@ -21,7 +21,7 @@ function write(key, value) {
 // A person's birth details. hour: null means the time is unknown.
 export const emptyInput = () => ({
   calendar: 'solar', leap: false, year: '', month: '', day: '',
-  hour: null, minute: 0, gender: '', region: DEFAULT_REGION, nickname: '', topic: ''
+  hour: null, minute: 0, gender: '', region: DEFAULT_REGION, nickname: '', topics: []
 })
 
 export const DEFAULT_SETTINGS = Object.freeze({
@@ -42,7 +42,10 @@ watch(() => store.settings, value => { write(KEYS.settings, value); applySetting
 // randomUUID needs a secure context, which a phone on the LAN dev server is not.
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
-const sameInput = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+// 같은 사람인지는 생년월일·시각·성별과 별명으로 본다. 태어난 곳이나 가장 알고 싶은 것만 바꾼 건 같은 사람이다.
+const IDENTITY = ['calendar', 'leap', 'year', 'month', 'day', 'hour', 'minute', 'gender', 'nickname']
+const field = (input, name) => String(input?.[name] ?? '').trim()
+export const samePerson = (a, b) => IDENTITY.every(name => field(a, name) === field(b, name))
 // A plain copy of birth details. structuredClone cannot copy Vue's reactive proxies.
 export const copyInput = input => JSON.parse(JSON.stringify(input))
 export const displayName = input => input?.nickname?.trim() || '나'
@@ -56,7 +59,9 @@ export const calculationOptions = (settings, input) => ({
 })
 
 export function showInput(input) {
-  const saved = store.people.find(person => sameInput(person.input, input))
+  const saved = store.people.find(person => samePerson(person.input, input))
+  // 저장한 사람을 태어난 곳이나 궁금한 것만 바꿔 다시 보면, 저장한 쪽도 새 값으로 고쳐 둔다(같은 사람이 두 번 저장되지 않게).
+  if (saved) saved.input = copyInput(input)
   store.current = { input: copyInput(input), savedId: saved?.id ?? null }
 }
 
