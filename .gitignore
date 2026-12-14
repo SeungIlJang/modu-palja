@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-app/
+release/
+.chrome-shot/
+.edge-shot/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,20 @@
+{
+  "_notice":"화면 연결 확인용으로 새로 쓴 임시 문구입니다. 실제 사주 계산이나 고전 원문이 아닙니다.",
+  "base":{
+    "title":"차분히 길을 만드는 사람",
+    "yearSummary":"올해는 서두르기보다 쌓아 둔 힘을 꺼낼 때예요.",
+    "pillars":[
+      {"label":"시주","stem":{"hanja":"壬","reading":"임","meaning":"큰 물","element":"water"},"branch":{"hanja":"子","reading":"자","meaning":"쥐","element":"water"}},
+      {"label":"일주","stem":{"hanja":"甲","reading":"갑","meaning":"큰 나무","element":"wood"},"branch":{"hanja":"寅","reading":"인","meaning":"호랑이","element":"wood"}},
+      {"label":"월주","stem":{"hanja":"戊","reading":"무","meaning":"큰 흙","element":"earth"},"branch":{"hanja":"申","reading":"신","meaning":"원숭이","element":"metal"}},
+      {"label":"연주","stem":{"hanja":"丁","reading":"정","meaning":"작은 불","element":"fire"},"branch":{"hanja":"卯","reading":"묘","meaning":"토끼","element":"wood"}}
+    ],
+    "elements":[{"key":"wood","label":"목","count":3},{"key":"fire","label":"화","count":1},{"key":"earth","label":"토","count":1},{"key":"metal","label":"금","count":1},{"key":"water","label":"수","count":2}],
+    "strong":"목(木) · 자라는 힘","weak":"화(火) · 표현하는 힘",
+    "featured":[{"title":"내가 가진 기질","text":"새로운 일을 시작할 때는 큰 그림을 먼저 그리는 편이에요. 익숙해질수록 주변을 세심하게 살핍니다.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"},{"title":"사람을 대하는 방식","text":"말을 천천히 고르지만 마음이 정해지면 꾸준히 행동해요.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"}],
+    "decades":[{"age":"10~19세","name":"배움의 때"},{"age":"20~29세","name":"움트는 때"},{"age":"30~39세","name":"뿌리내리는 때","current":true},{"age":"40~49세","name":"넓히는 때"},{"age":"50~59세","name":"거두는 때"},{"age":"60~69세","name":"나누는 때"}],
+    "yearReading":{"title":"올해의 흐름","text":"작은 약속을 지키는 일이 다음 기회를 부릅니다. 쉬어 갈 시간도 일정에 넣어 보세요.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"},
+    "locked":[{"title":"일과 재물","text":"익숙한 능력을 새 방식으로 써 볼 때예요. 큰 결정보다 작은 실험이 어울립니다.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"},{"title":"관계와 대화","text":"상대의 속도를 한 번 더 확인하면 오해를 줄일 수 있어요.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"},{"title":"쉼과 건강","text":"한꺼번에 바꾸려 하지 말고 반복할 수 있는 생활 리듬부터 살펴보세요.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"}]
+  },
+  "variants":{"unknown":{"title":"느긋하게 방향을 찾는 사람"},"leap":{"title":"낯선 길도 재미있게 걷는 사람"},"imbalance":{"title":"한 가지에 깊이 몰입하는 사람","elements":[{"key":"wood","label":"목","count":6},{"key":"fire","label":"화","count":0},{"key":"earth","label":"토","count":0},{"key":"metal","label":"금","count":1},{"key":"water","label":"수","count":1}],"strong":"목(木) · 자라는 힘","weak":"화(火) · 표현하는 힘"},"long":{"title":"천천히 읽어 보는 긴 풀이","featured":[{"title":"내가 가진 기질","text":"한 가지 결론에 서둘러 닿기보다 주변의 조건을 여러 번 살펴보는 편입니다. 낯선 상황에서는 잠시 멈춰 숨을 고르고, 이해한 뒤에는 꾸준히 움직입니다. 주변의 의견을 모두 받아들이려 애쓰지 않아도 됩니다. 스스로 중요하게 여기는 기준을 적어 두면 선택이 한결 또렷해질 수 있습니다.","original":"임시 원문 자리 · 실제 문헌 구절 아님","source":"임시 출처 자리 · 추후 검증 필요"}]}}
+}

@@ -1,0 +1,2 @@
+<script setup>import { onMounted, onUnmounted } from 'vue';import { useRouter } from 'vue-router';const router=useRouter();let timer;onMounted(()=>timer=setTimeout(()=>router.replace('/result'),2400));onUnmounted(()=>clearTimeout(timer))</script>
+<template><div class="loading-page"><div class="turning-book" aria-hidden="true"><img src="/assets/app-mark.svg" alt=""></div><span class="eyebrow">책장을 넘기는 중</span><h1>팔자를 살짝 펼쳐 볼게요</h1><p>잠깐만 기다려 주세요.</p><div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></template>
