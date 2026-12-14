@@ -18,7 +18,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npm test
       # 앱은 루트 경로에서 번들을 읽으므로 GITHUB_REPOSITORY 없이 빌드한다.
