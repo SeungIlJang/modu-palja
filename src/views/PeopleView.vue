@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { displayName, removePerson, showPerson, store } from '../stores/people.js'
 import { dateLabel } from '../utils/birthInput.js'
+import HanjaText from '../components/HanjaText.vue'
 
 const router = useRouter()
 const confirming = ref(null)
@@ -31,6 +32,12 @@ function remove(id) {
     </div>
 
     <template v-else>
+      <router-link v-if="store.people.length >= 2" class="entry-card" to="/compat">
+        <span class="entry-icon" aria-hidden="true"><HanjaText text="合" reading="합" /></span>
+        <span><b>두 사람 궁합 보기</b><small>연인·사업·친구·가족 사이를 저장한 사람끼리</small></span>
+        <span aria-hidden="true">→</span>
+      </router-link>
+      <p v-else class="hint">한 사람을 더 저장하면 두 사람의 궁합을 볼 수 있어요.</p>
       <div v-for="person in store.people" :key="person.id" class="card person-row">
         <button type="button" @click="open(person.id)">
           <span class="avatar" aria-hidden="true">{{ displayName(person.input)[0] }}</span>

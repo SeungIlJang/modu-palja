@@ -1443,3 +1443,25 @@ input[type=number],input[type=text],.field-label input,select {
 .seal .hanja-text { font-family:'Noto Serif KR',serif; font-size:var(--font-body); }
 .seal .hanja-text rt, .entry-icon .hanja-text rt { color:inherit; opacity:.85; }
 .entry-icon .hanja-text { font-size:var(--length-24); }
+
+/* 궁합 */
+.compat-pick { display:grid; gap:var(--space-4); }
+.compat-pick fieldset { border:0; padding:0; margin:0; min-width:0; }
+.compat-pick legend { font-weight:700; margin-bottom:var(--length-8); }
+.topic-pick.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.compat-pair { display:grid; grid-template-columns:1fr 1fr; gap:var(--length-10); margin-bottom:var(--length-14); }
+.compat-person {
+  display:grid;
+  justify-items:center;
+  gap:var(--length-4);
+  padding:var(--length-12) var(--length-6);
+  border:var(--length-1) solid var(--line);
+  border-radius:var(--length-12);
+  background:var(--surface-2);
+  text-align:center;
+  min-width:0;
+}
+.compat-person b { overflow-wrap:anywhere; }
+.compat-stem { font-family:'Noto Serif KR',serif; font-size:calc(var(--font-body) + var(--length-10)); line-height:1.5; }
+.compat-person small { color:var(--muted); font-size:var(--font-small); }
+.compat-result h2 { margin:var(--length-4) 0 var(--length-8); }

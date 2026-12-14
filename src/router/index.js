@@ -16,6 +16,7 @@ const router = createRouter({
     { path: '/tojeong', component: () => import('../views/TojeongView.vue'), meta: { needsResult: true } },
     { path: '/shared/:code', component: () => import('../views/SharedView.vue') },
     { path: '/people', component: () => import('../views/PeopleView.vue') },
+    { path: '/compat', component: () => import('../views/CompatView.vue') },
     { path: '/settings', component: () => import('../views/SettingsView.vue') },
     { path: '/licenses', component: () => import('../views/LicensesView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' }
