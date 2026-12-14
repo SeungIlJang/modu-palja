@@ -56,7 +56,7 @@ image.paste(icon, (90 * S, 110 * S), rounded)
 draw.text(P(340, 98), '오래된 이야기를 오늘의 말로', font=font(SANS, 24, 600), fill=RED)
 draw.text(P(336, 132), '모두의 팔자', font=font(SERIF, 72, 800), fill=INK)
 draw.text(P(340, 230), '아이고내팔자야', font=font(SERIF, 34, 600), fill=MUTED)
-draw.text(P(340, 290), '사주팔자 · 토정비결 · 신년 운세', font=font(SANS, 28, 500), fill=INK)
+draw.text(P(340, 290), '사주팔자 · 토정비결 · 한 해 운세', font=font(SANS, 28, 500), fill=INK)
 
 x = 340
 for hanja, color in ELEMENTS:

@@ -6,7 +6,6 @@ import { normalizeDate } from '../calendar/saju.js'
 import { REGIONS } from '../calendar/solarTime.js'
 import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
-import { fortuneYearName } from '../services/sajuResult.js'
 import { MAX_TOPICS, TOPICS, toggleTopic, topicsOf } from '../saju/topics.js'
 
 const router = useRouter()
@@ -52,7 +51,7 @@ function startOver() {
     <section class="hero">
       <!-- 앱 이름은 위쪽 머리글에 이미 있으니, 여기서는 한 줄 문구로 짧게 연다. -->
       <h1>오래된 이야기를 <em>오늘의 말로</em></h1>
-      <p>태어난 날을 넣으면 사주 여덟 글자와 {{ fortuneYearName === '신년' ? '새해' : fortuneYearName === '내년' ? '내년' : '올해' }}의 흐름을 펼쳐 드려요.</p>
+      <p>태어난 날을 넣으면 사주 여덟 글자와 한 해의 흐름을 펼쳐 드려요.</p>
       <img class="hero-art" :src="`${BASE}assets/book-pattern.svg`" alt="">
     </section>
 
