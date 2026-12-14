@@ -11,7 +11,7 @@ const browser = process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Ed
 const port = 9334
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const example = {
-  input: { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female', region: 'seoul', nickname: '우리 엄마' },
+  input: { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female', region: 'seoul', nickname: '내팔자' },
   savedId: null
 }
 

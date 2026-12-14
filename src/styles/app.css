@@ -1175,6 +1175,9 @@ input[type=number],input[type=text],.field-label input,select {
   font-weight: 700;
   min-height: 44px;
   padding: 0 4px;
+  /* 제목 옆에 붙는 짧은 버튼이라 좁은 화면에서도 한 줄로 두고, 줄어드는 쪽은 제목이 맡는다. */
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .entry-card.disabled {
   opacity: .55;
