@@ -522,6 +522,15 @@ input[type=number],input[type=text],.field-label input,select {
   margin-top:var(--length-6);
 }
 
+/* 읽기와 뜻을 두 줄로 나눈다. 뜻은 조금 작게 해서 좁은 폰(칸 안쪽 약 68px)에서도 한 줄에 들어가게 하고,
+   글자를 키운 설정에서 넘치면 단어 사이에서만 줄을 바꾼다. */
+.pillar-cell .pillar-meaning {
+  margin-top:var(--length-2);
+  font-size:calc(var(--font-pillar) - var(--length-2));
+  font-weight:600;
+  word-break:keep-all;
+}
+
 .pillar-cell.unknown {
   color:var(--muted);
   border-style:dashed;
