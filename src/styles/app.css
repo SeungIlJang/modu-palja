@@ -1306,3 +1306,63 @@ input[type=number],input[type=text],.field-label input,select {
 .element-row {
   grid-template-columns: 76px 1fr 20px;
 }
+
+/* 3단계: 토정비결 */
+.year-pick button {
+  flex:1;
+  min-width:0;
+  min-height:var(--length-48);
+  border:0;
+  border-radius:var(--length-10);
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-size:var(--font-small);
+  font-weight:700;
+  cursor:pointer;
+}
+.year-pick button.active {
+  background:var(--surface);
+  color:var(--accent);
+  box-shadow:0 var(--length-1) var(--length-5) var(--seg-shadow);
+}
+.year-pick button:focus-visible { outline:var(--length-3) solid var(--accent); }
+.gwae-card h2 { margin:var(--length-8) 0; }
+.tone-meter { display:flex; gap:var(--length-4); margin-bottom:var(--length-12); }
+.tone-meter span { flex:1; height:var(--length-8); border-radius:var(--length-4); background:var(--surface-2); }
+.tone-meter span.on { background:var(--accent); }
+.quote {
+  margin:0 0 var(--length-12);
+  padding:var(--length-12);
+  border-left:var(--length-4) solid var(--accent);
+  background:var(--accent-soft);
+  border-radius:var(--length-8);
+}
+.quote p { margin:0 0 var(--length-4); }
+.quote-hanja { font-size:1.35em; letter-spacing:.08em; font-weight:700; }
+.quote-reading { color:var(--muted); }
+.quote footer { font-size:var(--font-small); color:var(--muted); overflow-wrap:anywhere; }
+.quote footer a { color:inherit; }
+.basis-note {
+  display:inline-block;
+  margin:0 0 var(--length-12);
+  padding:var(--length-4) var(--length-8);
+  border:1px dashed var(--line);
+  border-radius:var(--length-8);
+  font-size:var(--font-small);
+  color:var(--muted);
+}
+.personal { padding-left:1.1em; color:var(--muted); }
+.advice b { color:var(--accent); margin-right:var(--length-4); }
+.month-list { list-style:none; margin:var(--length-8) 0 0; padding:0; }
+.month-list li {
+  display:grid;
+  grid-template-columns:56px 1fr;
+  gap:var(--length-8);
+  padding:var(--length-10) 0;
+  border-top:1px solid var(--surface-2);
+}
+.month-list li.birth { background:var(--accent-soft); border-radius:var(--length-8); padding-inline:var(--length-6); }
+.month-name { font-weight:700; display:flex; flex-direction:column; }
+.month-name small { font-weight:400; color:var(--muted); }
+.birth-tag { display:inline-block; margin-left:var(--length-6); font-style:normal; font-size:var(--font-small); color:var(--accent); font-weight:700; }

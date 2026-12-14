@@ -45,11 +45,11 @@ const day = computed(() => result.value?.pillars[1])
         <span><b>사주 자세히</b><small>오행 분포 · 십성 · 대운 · 올해 운</small></span>
         <span aria-hidden="true">→</span>
       </router-link>
-      <div class="entry-card disabled" aria-disabled="true">
+      <router-link class="entry-card" to="/tojeong">
         <span class="entry-icon" aria-hidden="true">卦</span>
-        <span><b>토정비결</b><small>올해의 괘와 열두 달 운세 · 준비 중</small></span>
-        <span aria-hidden="true"></span>
-      </div>
+        <span><b>토정비결</b><small>올해의 괘와 열두 달 운세</small></span>
+        <span aria-hidden="true">→</span>
+      </router-link>
     </div>
 
     <div class="action-row">

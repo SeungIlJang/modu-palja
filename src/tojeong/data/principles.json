@@ -1,0 +1,26 @@
+{
+  "note": "앱 놀이 규칙. 괘 번호 세 자리를 주역의 상징으로 읽는 방식이며, 토정비결 원전의 해설이 아니다. 상괘는 선천팔괘 순서(1乾 2兌 3離 4震 5巽 6坎 7艮 8坤), 중괘는 여섯 효의 자리, 하괘는 천·인·지 삼재로 본다.",
+  "upper": {
+    "1": { "hanja": "乾", "reading": "건", "image": "하늘", "element": "metal", "keyword": "굳셈, 앞으로 나아감, 이끄는 힘" },
+    "2": { "hanja": "兌", "reading": "태", "image": "못", "element": "metal", "keyword": "기쁨, 말과 어울림, 나눔" },
+    "3": { "hanja": "離", "reading": "리", "image": "불", "element": "fire", "keyword": "밝음, 드러남, 이름이 남" },
+    "4": { "hanja": "震", "reading": "진", "image": "우레", "element": "wood", "keyword": "움직임, 새로 시작함, 놀람" },
+    "5": { "hanja": "巽", "reading": "손", "image": "바람", "element": "wood", "keyword": "스며듦, 들고 남, 부드럽게 따름" },
+    "6": { "hanja": "坎", "reading": "감", "image": "물", "element": "water", "keyword": "험한 고비, 지혜, 흘러서 넘음" },
+    "7": { "hanja": "艮", "reading": "간", "image": "산", "element": "earth", "keyword": "멈춤, 쌓음, 지킴" },
+    "8": { "hanja": "坤", "reading": "곤", "image": "땅", "element": "earth", "keyword": "받아들임, 기름, 살림" }
+  },
+  "middle": {
+    "1": { "name": "초효", "keyword": "싹틈, 준비, 아직 이름" },
+    "2": { "name": "이효", "keyword": "안에서 자리 잡음, 집과 가까운 일" },
+    "3": { "name": "삼효", "keyword": "갈림길, 조심, 고비" },
+    "4": { "name": "사효", "keyword": "바깥으로 나섬, 윗사람 가까이" },
+    "5": { "name": "오효", "keyword": "한창, 중심, 가장 힘이 실림" },
+    "6": { "name": "상효", "keyword": "끝과 마무리, 지나침 조심" }
+  },
+  "lower": {
+    "1": { "name": "천", "hanja": "天", "keyword": "때와 운, 윗사람·바깥의 도움" },
+    "2": { "name": "인", "hanja": "人", "keyword": "사람 사이, 말과 약속" },
+    "3": { "name": "지", "hanja": "地", "keyword": "살림, 집, 몸가짐과 생활" }
+  }
+}

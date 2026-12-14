@@ -17,5 +17,8 @@
 | IANA tz 데이터베이스 (Asia/Seoul, ROK 규칙) | https://github.com/eggert/tz | 퍼블릭 도메인 | 표준시·서머타임 표 (`src/calendar/timezone.js`) |
 | 한국천문연구원 음양력 정보·특일 정보 API | https://www.data.go.kr/data/15012679/openapi.do, https://www.data.go.kr/data/15012690/openapi.do | 공공데이터, 이용허락범위 제한 없음 | 테스트 기준 자료 (`scripts/fetch-kasi.mjs`). 앱은 API를 호출하지 않음 |
 | 2024·2025년 입춘 시각 | 한국천문연구원 월력요항 https://astro.kasi.re.kr/life/post/calendarData | 사실 정보 | 테스트 기준값 |
+| 『土亭秘訣』 필사본 (국립중앙도서관 CNTS-00076808100) | https://commons.wikimedia.org/wiki/File:CNTS-00076808100_-%E5%9C%9F%E4%BA%AD%E7%A7%98%E8%A8%A3-.pdf | 공유 저작물 (PD-South Korea, PD-scan) | 27괘 첫머리 원문(`src/tojeong/data/quotes.json`, 쪽 번호 표시), 25쪽 태세수·월건수·일진수 수표 대조 |
+| 한국민족문화대백과사전 '토정비결' (E0059207) | https://encykorea.aks.ac.kr/Article/E0059207 | 사실 정보만 참고, 문장은 옮기지 않음 | 작괘 규칙(상괘 8, 중괘 6, 하괘 3) |
+| 선천수·중천수 | 전통 역술의 수 배당 (사실·규칙) | 규칙 | 태세수·월건수·일진수 계산 (`src/tojeong/gwae.js`) |
 
-폰트 라이선스 원문은 설치 후 `licenses/`에 복사합니다. 앱 아이콘, 스플래시, 오행·십이지 아이콘, 장식, 공유 카드 배경은 이 프로젝트에서 직접 그린 원본입니다. 외부 이미지와 아이콘 세트는 사용하지 않았습니다. 풀이 문장은 모두 새로 쓴 임시 문구이며 고전 인용이 아닙니다.
+폰트 라이선스 원문은 설치 후 `licenses/`에 복사합니다. 앱 아이콘, 스플래시, 오행·십이지 아이콘, 장식, 공유 카드 배경은 이 프로젝트에서 직접 그린 원본입니다. 외부 이미지와 아이콘 세트는 사용하지 않았습니다. 풀이 문장은 모두 이 앱에서 새로 썼습니다. 고전 원문은 위 표의 저작권 만료 자료에서만 옮겼고, 무엇이 책이고 무엇이 앱 규칙인지는 `docs/READINGS.md`에 적었습니다.
