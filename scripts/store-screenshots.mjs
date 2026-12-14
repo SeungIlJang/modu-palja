@@ -11,7 +11,7 @@ const browser = process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Ed
 const port = 9334
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const example = {
-  input: { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female', region: 'seoul', nickname: '내팔자' },
+  input: { calendar: 'solar', leap: false, year: '1965', month: '3', day: '15', hour: 7, minute: 30, gender: 'female', region: 'seoul', nickname: '내팔자', topic: 'money' },
   savedId: null
 }
 
@@ -76,6 +76,8 @@ try {
   await shot('phone-1-home.png')
   await go('#/result', `document.querySelector('.result-main')`)
   await shot('phone-2-result.png')
+  await go('#/result', `document.querySelector('.topic-card')`)
+  await shot('phone-7-topic.png')
   await go('#/result', `document.querySelector('.year-summary')`)
   await shot('phone-3-new-year.png')
   await go('#/saju', `[...document.querySelectorAll('h2')].find(h => h.textContent.includes('오행 분포')).closest('section')`)

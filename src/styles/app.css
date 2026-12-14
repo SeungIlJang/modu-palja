@@ -1401,3 +1401,30 @@ input[type=number],input[type=text],.field-label input,select {
   color:var(--muted);
   letter-spacing:0;
 }
+
+/* 가장 알고 싶은 것: 여섯 가지 중 하나를 고르는 버튼. 큰 글자에서도 두 줄로 넘치지 않게 3칸씩. */
+.topic-pick {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--length-6);
+}
+.topic-pick button {
+  min-height:var(--length-48);
+  padding:0 var(--length-4);
+  border:var(--length-1) solid var(--line);
+  border-radius:var(--length-10);
+  background:var(--surface);
+  color:var(--ink);
+  font:inherit;
+  font-weight:700;
+  word-break:keep-all;
+  cursor:pointer;
+}
+.topic-pick button.active {
+  border:var(--length-2) solid var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.topic-pick button:focus-visible { outline:var(--length-3) solid var(--accent); outline-offset:var(--length-2); }
+.legend-note { color:var(--muted); font-weight:400; font-size:var(--font-small); }
+.topic-card h2 { margin:var(--length-6) 0; }

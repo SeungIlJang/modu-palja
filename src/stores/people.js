@@ -21,7 +21,7 @@ function write(key, value) {
 // A person's birth details. hour: null means the time is unknown.
 export const emptyInput = () => ({
   calendar: 'solar', leap: false, year: '', month: '', day: '',
-  hour: null, minute: 0, gender: '', region: DEFAULT_REGION, nickname: ''
+  hour: null, minute: 0, gender: '', region: DEFAULT_REGION, nickname: '', topic: ''
 })
 
 export const DEFAULT_SETTINGS = Object.freeze({

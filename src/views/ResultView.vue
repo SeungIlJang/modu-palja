@@ -7,6 +7,7 @@ import HanjaText from '../components/HanjaText.vue'
 import ShareButton from '../components/ShareButton.vue'
 import YearPick from '../components/YearPick.vue'
 import { sajuReading } from '../saju/reading.js'
+import { topicReading } from '../saju/topics.js'
 import { currentResult, fortuneYearName } from '../services/sajuResult.js'
 import { saveCurrent, store } from '../stores/people.js'
 
@@ -14,6 +15,7 @@ const result = currentResult
 const saved = computed(() => Boolean(store.current?.savedId))
 const day = computed(() => result.value?.pillars[1])
 const reading = computed(() => result.value && !result.value.error ? sajuReading(result.value) : null)
+const topic = computed(() => result.value && !result.value.error ? topicReading(result.value, store.current?.input?.topic) : null)
 </script>
 
 <template>
@@ -37,6 +39,17 @@ const reading = computed(() => result.value && !result.value.error ? sajuReading
       <ul v-if="result.notes.length" class="note-list">
         <li v-for="note in result.notes" :key="note">{{ note }}</li>
       </ul>
+    </section>
+
+    <section v-if="topic" class="card topic-card">
+      <div class="section-head">
+        <span class="eyebrow">가장 알고 싶은 것 · {{ fortuneYearName }} {{ topic.year }}년</span>
+        <span class="seal" aria-hidden="true" lang="zh-Hant">{{ topic.icon }}</span>
+      </div>
+      <h2>{{ topic.year }}년 {{ topic.label }}운</h2>
+      <p>{{ topic.text }}</p>
+      <p class="hint">{{ topic.year }}년의 천간이 나에게 {{ topic.god.reading }}({{ topic.god.hanja }}), 곧 {{ topic.god.meaning }}의 기운이라 이렇게 풀었어요. 풀이 글은 이 앱이 새로 썼어요.</p>
+      <router-link class="text-link" to="/">다른 것 골라 보기 →</router-link>
     </section>
 
     <section class="card day-reading">

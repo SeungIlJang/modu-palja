@@ -7,10 +7,13 @@ import { REGIONS } from '../calendar/solarTime.js'
 import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
 import { fortuneYearName } from '../services/sajuResult.js'
+import { TOPICS } from '../saju/topics.js'
 
 const router = useRouter()
 // The form edits its own copy; the result changes only when the form is sent.
-const form = reactive(store.current ? copyInput(store.current.input) : emptyInput())
+const form = reactive({ ...emptyInput(), ...(store.current ? copyInput(store.current.input) : {}) })
+// 가장 궁금한 것은 하나만 고르고, 다시 누르면 고르지 않은 상태로 돌아간다.
+const pickTopic = key => { form.topic = form.topic === key ? '' : key }
 const error = ref('')
 const knowsTime = computed({
   get: () => form.hour !== null,
@@ -116,6 +119,14 @@ function startOver() {
           <label><input v-model="form.gender" type="radio" value="male"><span>남성</span></label>
         </div>
         <p class="hint">대운(10년 단위 흐름)이 흐르는 방향을 정할 때만 써요.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>가장 알고 싶은 것 <small class="legend-note">선택</small></legend>
+        <div class="topic-pick" role="radiogroup" aria-label="가장 알고 싶은 것">
+          <button v-for="topic in TOPICS" :key="topic.key" type="button" role="radio" :aria-checked="form.topic === topic.key" :class="{ active: form.topic === topic.key }" @click="pickTopic(topic.key)">{{ topic.label }}</button>
+        </div>
+        <p class="hint">고르면 결과 화면 맨 위에 그해 풀이를 먼저 보여 드려요. 다시 누르면 선택이 풀려요.</p>
       </fieldset>
 
       <label class="field-label">별명 <small>선택 · 화면에만 보여요</small>

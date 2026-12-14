@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import ElementBars from '../components/ElementBars.vue'
 import QuoteBlock from '../components/QuoteBlock.vue'
 import RewardGate from '../components/RewardGate.vue'
@@ -11,6 +11,16 @@ const result = currentResult
 const groups = computed(() => result.value && !result.value.error ? tenGodCounts(result.value) : [])
 const reading = computed(() => result.value && !result.value.error ? sajuReading(result.value) : null)
 const sections = computed(() => reading.value ? lockedSections(reading.value) : [])
+// 대운 줄은 지금(보는 해의) 대운이 맨 앞에 오도록 넘겨 둔다. 지난 대운은 왼쪽으로 넘겨 볼 수 있다.
+const timeline = ref(null)
+function showCurrentDaeun() {
+  const strip = timeline.value
+  const current = strip?.querySelector('.decade.current')
+  if (!strip || !current) return
+  strip.scrollLeft += current.getBoundingClientRect().left - strip.getBoundingClientRect().left
+}
+onMounted(showCurrentDaeun)
+watch(() => result.value?.currentDaeun?.order, () => nextTick(showCurrentDaeun))
 const known = computed(() => result.value?.pillars?.filter(Boolean) ?? [])
 const daeunNote = computed(() => {
   const d = result.value?.daeun
@@ -108,8 +118,8 @@ const daeunNote = computed(() => {
 
     <section class="card">
       <h2>대운의 흐름</h2>
-      <p class="hint">{{ daeunNote }} 옆으로 넘겨 보세요.</p>
-      <div class="timeline">
+      <p class="hint">{{ daeunNote }} 지난 대운과 다음 대운은 옆으로 넘겨 보세요.</p>
+      <div ref="timeline" class="timeline">
         <div v-for="period in result.daeun.periods" :key="period.order" class="decade" :class="{ current: period.order === result.currentDaeun?.order }">
           <span>만 {{ period.age }}세 · {{ period.year }}년~</span>
           <b lang="zh-Hant">{{ period.name }}</b>
