@@ -1,26 +1,44 @@
 # 모두의 팔자 · 아이고내팔자야
 
-Vue 3 + Vite + vue-router + Capacitor 8로 만든 모바일 UI 퍼블리싱 프로젝트입니다. 앱 ID는 `com.moduseries.palja`입니다. 현재 결과는 **계산하지 않는 mock**이며 풀이와 원문도 임시 문구입니다.
+생년월일과 태어난 시각을 넣으면 사주팔자를 보여 주는 Vue 3 + Capacitor 모바일 앱입니다. 앱 ID는 `com.moduseries.palja`이고, "모두의 인성측정"(`../ai-human-scanner`)과 같은 시리즈입니다. 재미로 보는 운세이며 과학적 근거가 있는 예측이 아닙니다.
 
 ## 실행
 
-Capacitor CLI 8의 요구 사항에 맞춰 Node.js 22.12 이상을 사용합니다.
-
-```sh
+```bash
 npm install
 npm run dev
+npm test
 npm run build
 ```
 
-웹 라우터는 참조 프로젝트와 같은 hash history를 사용합니다. `#/`에서 시작하면 입력 → 2.4초 연출 → 결과 홈으로 이동합니다. 결과 홈에서 사주 상세, 토정비결, 공유 카드로 갈 수 있습니다. 모든 화면은 URL로 직접 열어도 mock을 표시합니다.
+Vite 8은 Node.js 20.19 이상 또는 22.12 이상을 요구합니다.
 
-## 다음 개발자를 위한 연결점
+## 지금 되는 것 (2단계까지)
 
-- 사주·토정비결: `src/services/fortune.js`의 두 함수만 실제 구현으로 교체합니다.
-- 광고: `src/services/unlock.js`의 `unlockReadings()`를 광고 완료 콜백으로 교체합니다.
-- 데이터 계약: `docs/DATA_SHAPE.md`.
-- 디자인·화면 구성: `docs/DESIGN.md`.
-- 외부 자료·폰트 라이선스: `docs/LICENSES.md`, `licenses/`.
-- 아이콘·스플래시 원본: `resources/icon.png`(1024px), `resources/splash.png`(2732px).
+- **입력**: 양력/음력, 윤달(그해 윤달이 있는 달에서만 고를 수 있음), 시·분 또는 "몰라요", 태어난 곳(시각 보정용), 성별(대운 방향용), 별명(선택).
+  - 이전에 본 사람은 첫 화면의 "다시 보기" 한 번으로 결과가 열립니다.
+- **결과 홈**: 8글자를 한자, 한글 읽기, 쉬운 뜻, 오행 색, 십성과 함께 보여 줍니다. 아래에 올해 세운 한 줄과 계산 정보가 있습니다.
+- **사주 자세히**: 오행 분포, 십성 다섯 갈래, 기둥별 십성·십이운성·지장간, 대운 10개(지금 지나는 대운 강조), 올해 세운.
+- **저장한 사람**: 기기의 localStorage에만 저장합니다. 전환할 수 있고, 삭제는 한 번 더 눌러 확인합니다.
+- **설정**: 글자 크기 3단계, 밝게/어둡게/기기 설정, 움직임 줄이기, 계산 옵션(서머타임, 태양시, 균시차, 자시 처리).
 
-설정의 계산 옵션은 현재 토글 상태만 저장합니다. 저장한 사람 데이터는 기기의 `localStorage`에만 저장합니다. 네트워크 주소, CDN, 원격 폰트 및 이미지는 화면에서 사용하지 않습니다.
+아직 없는 것: 토정비결(3단계), 사주 풀이 문장·공유·보상형 광고·OTA 업데이트(4단계), Android/iOS 프로젝트.
+
+## 계산
+
+만세력은 기기 안에서 계산합니다. 표를 만드는 방법, 기본 옵션과 근거, 검증 결과는 [docs/CALCULATION.md](docs/CALCULATION.md)에 있습니다.
+
+```bash
+npm run build:calendar                                  # 절기·음력 표 다시 만들기
+KASI_SERVICE_KEY=<인증키> npm run fetch:kasi            # 한국천문연구원 자료를 받아 테스트로 대조
+```
+
+## 개인정보
+
+생년월일, 시각, 별명은 이 기기의 localStorage에만 저장하고 어디로도 보내지 않습니다. 서버와 로그인이 없습니다.
+
+## 문서
+
+- [docs/CALCULATION.md](docs/CALCULATION.md): 계산 방식과 옵션
+- [docs/DESIGN.md](docs/DESIGN.md): 디자인 방향과 토큰
+- [docs/LICENSES.md](docs/LICENSES.md): 사용한 자료와 라이선스

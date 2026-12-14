@@ -1,2 +1,56 @@
-<script setup>import { state, applySettings } from '../stores/app.js';import { onMounted } from 'vue';onMounted(applySettings)</script>
-<template><div class="page"><div class="page-heading"><span class="eyebrow">내가 편한 화면</span><h1>설정</h1></div><section class="card settings-card"><h2>글자 크기</h2><div class="segmented"><label v-for="[value,label] in [['normal','보통'],['large','크게'],['xlarge','아주 크게']]" :key="value"><input v-model="state.settings.size" type="radio" :value="value"><span>{{label}}</span></label></div><p class="preview-text">이 크기로 풀이가 표시됩니다.</p></section><section class="card settings-card"><h2>화면 모드</h2><div class="segmented"><label v-for="[value,label] in [['light','밝게'],['dark','어둡게'],['system','기기 설정']]" :key="value"><input v-model="state.settings.theme" type="radio" :value="value"><span>{{label}}</span></label></div><label class="toggle-row"><span><b>동작 줄이기</b><small>책장 넘김 연출을 끕니다.</small></span><input v-model="state.settings.reducedMotion" type="checkbox" role="switch"></label></section><section class="card settings-card"><h2>계산 옵션</h2><p class="hint">계산 기능이 연결되면 적용됩니다.</p><label class="toggle-row"><span><b>진태양시 보정</b><small>태어난 지역의 시각 차이 반영</small></span><input v-model="state.settings.trueSolar" type="checkbox" role="switch"></label><label class="toggle-row"><span><b>야자시 구분</b><small>늦은 자시를 다음 날로 구분</small></span><input v-model="state.settings.lateZi" type="checkbox" role="switch"></label></section><section class="card settings-card"><h2>출처와 라이선스</h2><p>현재 표시되는 풀이와 원문은 모두 임시 문구입니다. 실제 계산과 검증된 출처는 추후 연결됩니다.</p><a class="text-link" href="/licenses.html">사용한 자료 안내 ↗</a></section><p class="footnote">이 앱은 전통 문화 콘텐츠를 편하게 살펴보는 오락용 서비스입니다. 중요한 결정을 대신하지 않습니다.</p></div></template>
+<script setup>
+import { DEFAULT_SETTINGS, store } from '../stores/people.js'
+
+const s = store.settings
+const resetCalculation = () => Object.assign(store.settings, {
+  dst: DEFAULT_SETTINGS.dst, solarCorrection: DEFAULT_SETTINGS.solarCorrection,
+  equationOfTime: DEFAULT_SETTINGS.equationOfTime, zi: DEFAULT_SETTINGS.zi
+})
+</script>
+
+<template>
+  <div class="page">
+    <div class="page-heading">
+      <span class="eyebrow">내가 편한 화면</span>
+      <h1>설정</h1>
+    </div>
+
+    <section class="card settings-card">
+      <h2>글자 크기</h2>
+      <div class="segmented">
+        <label v-for="[value, label] in [['normal', '보통'], ['large', '크게'], ['xlarge', '아주 크게']]" :key="value"><input v-model="s.size" type="radio" :value="value"><span>{{ label }}</span></label>
+      </div>
+      <p class="preview-text">이 크기로 풀이가 보여요. 甲 갑 · 큰 나무</p>
+    </section>
+
+    <section class="card settings-card">
+      <h2>화면</h2>
+      <div class="segmented">
+        <label v-for="[value, label] in [['light', '밝게'], ['dark', '어둡게'], ['system', '기기 설정']]" :key="value"><input v-model="s.theme" type="radio" :value="value"><span>{{ label }}</span></label>
+      </div>
+      <label class="toggle-row"><span><b>움직임 줄이기</b><small>화면 전환 효과를 끕니다.</small></span><input v-model="s.reducedMotion" type="checkbox" role="switch"></label>
+    </section>
+
+    <section class="card settings-card">
+      <h2>계산 옵션</h2>
+      <p class="hint">명리 전통마다 다르게 보는 부분이에요. 바꾸면 모든 사람의 결과에 바로 적용돼요.</p>
+      <label class="toggle-row"><span><b>서머타임 보정</b><small>1948~1960년, 1987~1988년 여름에는 시계가 1시간 빨랐어요. 그 시기 시각을 표준시로 바로잡아요.</small></span><input v-model="s.dst" type="checkbox" role="switch"></label>
+      <label class="toggle-row"><span><b>태어난 곳 기준 태양시</b><small>한국 시계는 동경 135° 기준이라, 서울은 해가 약 32분 늦게 떠요. 태어난 곳의 해 기준 시각으로 시주를 봐요.</small></span><input v-model="s.solarCorrection" type="checkbox" role="switch"></label>
+      <label class="toggle-row"><span><b>균시차까지 보정</b><small>해시계 시각까지 맞춰요. 계절에 따라 ±16분 정도 더 움직여요.</small></span><input v-model="s.equationOfTime" type="checkbox" role="switch" :disabled="!s.solarCorrection"></label>
+      <fieldset class="option-group">
+        <legend><b>밤 11시~자정에 태어났다면</b></legend>
+        <label class="radio-row"><input v-model="s.zi" type="radio" value="split"><span><b>야자시로 보기</b><small>일주는 그날로, 시주만 다음 날 자시로 봐요. (기본)</small></span></label>
+        <label class="radio-row"><input v-model="s.zi" type="radio" value="nextDay"><span><b>밤 11시부터 다음 날</b><small>자시가 시작되는 밤 11시에 날이 바뀐다고 봐요.</small></span></label>
+      </fieldset>
+      <button type="button" class="button secondary" @click="resetCalculation">계산 옵션 기본값으로</button>
+    </section>
+
+    <section class="card settings-card">
+      <h2>자료와 라이선스</h2>
+      <p>만세력은 천문 계산으로 만들고 한국천문연구원 자료로 대조했어요. 사용한 자료와 오픈소스의 출처는 아래에 있어요.</p>
+      <router-link class="text-link" to="/licenses">사용한 자료 보기 →</router-link>
+    </section>
+
+    <p class="footnote">이 앱은 전통 문화를 재미로 살펴보는 오락용 서비스예요. 운세는 과학적 근거가 있는 예측이 아니며, 중요한 결정을 대신하지 않아요. 입력한 정보는 이 기기에만 저장돼요.</p>
+  </div>
+</template>

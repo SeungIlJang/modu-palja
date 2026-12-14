@@ -1,10 +1,129 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { state } from '../stores/app.js'
-const router=useRouter(), input=reactive(state.input), error=ref('')
-const branches=[['unknown','모름'],['ja','자시 (23~01시)'],['chuk','축시 (01~03시)'],['in','인시 (03~05시)'],['myo','묘시 (05~07시)'],['jin','진시 (07~09시)'],['sa','사시 (09~11시)'],['o','오시 (11~13시)'],['mi','미시 (13~15시)'],['sin','신시 (15~17시)'],['yu','유시 (17~19시)'],['sul','술시 (19~21시)'],['hae','해시 (21~23시)'],['exact','시·분 직접 입력']]
-const zodiac=[['rat','쥐'],['ox','소'],['tiger','호랑이'],['rabbit','토끼'],['dragon','용'],['snake','뱀'],['horse','말'],['sheep','양'],['monkey','원숭이'],['rooster','닭'],['dog','개'],['pig','돼지']]
-function submit(){ const y=Number(input.year),m=Number(input.month),d=Number(input.day), maxDay=input.calendar==='lunar'?30:new Date(y,m,0).getDate();if(!Number.isInteger(y)||y<1900||y>2100||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>maxDay){error.value='생년월일을 다시 확인해 주세요.';return}if(input.timeBranch==='exact'&&(!Number.isInteger(Number(input.hour))||Number(input.hour)<0||Number(input.hour)>23||!Number.isInteger(Number(input.minute))||Number(input.minute)<0||Number(input.minute)>59)){error.value='태어난 시각을 다시 확인해 주세요.';return}error.value='';Object.assign(state.input,input);router.push('/loading')}
+import { normalizeDate } from '../calendar/saju.js'
+import { REGIONS } from '../calendar/solarTime.js'
+import { copyInput, displayName, emptyInput, showInput, store } from '../stores/people.js'
+import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
+
+const router = useRouter()
+// The form edits its own copy; the result changes only when the form is sent.
+const form = reactive(store.current ? copyInput(store.current.input) : emptyInput())
+const error = ref('')
+const knowsTime = computed({
+  get: () => form.hour !== null,
+  set: value => { form.hour = value ? (form.hour ?? 12) : null }
+})
+const days = computed(() => daysInMonth(form))
+const leapMonth = computed(() => form.calendar === 'lunar' ? leapMonthFor(form.year) : 0)
+const canBeLeap = computed(() => leapMonth.value > 0 && Number(form.month) === leapMonth.value)
+watch(canBeLeap, value => { if (!value) form.leap = false })
+watch(days, value => { if (Number(form.day) > value) form.day = String(value) })
+
+const hours = Array.from({ length: 24 }, (_, h) => ({ value: h, label: `${h < 12 ? '오전' : '오후'} ${h % 12 === 0 ? 12 : h % 12}시` }))
+const minutes = Array.from({ length: 60 }, (_, m) => m)
+const last = computed(() => store.current && { name: displayName(store.current.input), date: dateLabel(store.current.input) })
+
+function submit() {
+  const date = normalizeDate(form)
+  if (date.error) return (error.value = date.error)
+  if (form.gender !== 'female' && form.gender !== 'male') return (error.value = '성별을 골라 주세요. 대운이 흐르는 방향을 정할 때 써요.')
+  error.value = ''
+  showInput({ ...form, nickname: form.nickname.trim() })
+  router.push('/result')
+}
+function startOver() {
+  Object.assign(form, emptyInput())
+  error.value = ''
+}
 </script>
-<template><div class="page home-page"><section class="hero"><span class="eyebrow">오래된 이야기를 오늘의 말로</span><h1>모두의 팔자<span>아이고내팔자야</span></h1><p>내 사주 여덟 글자와 올해의 이야기를 편하게 펼쳐 보세요.</p><img class="hero-art" src="/assets/book-pattern.svg" alt="" /></section><form class="card form-card" @submit.prevent="submit"><h2>태어난 날을 알려 주세요</h2><p class="hint">모르는 항목은 선택하지 않아도 됩니다.</p><fieldset><legend>달력</legend><div class="segmented"><label><input v-model="input.calendar" type="radio" value="solar"><span>양력</span></label><label><input v-model="input.calendar" type="radio" value="lunar"><span>음력</span></label></div><label v-if="input.calendar==='lunar'" class="check-row"><input v-model="input.leap" type="checkbox">윤달이에요</label></fieldset><fieldset><legend>생년월일</legend><div class="date-grid"><label>년<input v-model="input.year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1988"></label><label>월<select v-model="input.month"><option v-for="n in 12" :key="n" :value="String(n)">{{n}}월</option></select></label><label>일<select v-model="input.day"><option v-for="n in 31" :key="n" :value="String(n)">{{n}}일</option></select></label></div><p class="hint">년은 직접 입력하고, 월·일은 휠로 선택할 수 있어요.</p></fieldset><fieldset><legend>태어난 시</legend><select v-model="input.timeBranch" aria-label="태어난 시 선택"><option v-for="[value,label] in branches" :key="value" :value="value">{{label}}</option></select><div v-if="input.timeBranch==='exact'" class="time-grid"><label>시<input v-model="input.hour" type="number" min="0" max="23" inputmode="numeric"></label><label>분<input v-model="input.minute" type="number" min="0" max="59" inputmode="numeric"></label></div></fieldset><fieldset><legend>성별</legend><div class="segmented"><label><input v-model="input.gender" type="radio" value="female"><span>여성</span></label><label><input v-model="input.gender" type="radio" value="male"><span>남성</span></label><label><input v-model="input.gender" type="radio" value="other"><span>선택 안 함</span></label></div></fieldset><label class="field-label">별명 <small>선택</small><input v-model="input.nickname" maxlength="20" placeholder="예: 우리 엄마"></label><p v-if="error" class="error" role="alert">{{error}}</p><button class="button primary" type="submit">내 팔자 보기 <span aria-hidden="true">→</span></button></form><section class="card zodiac-section"><h2>열두 동물의 표정</h2><div class="zodiac-strip"><div v-for="[key,label] in zodiac" :key="key"><img :src="`/assets/zodiac-${key}.svg`" alt="" width="56" height="56"><span>{{label}}</span></div></div></section><p class="footnote">지금 보이는 결과는 화면 확인용 임시 데이터입니다. 풀이와 계산 기능은 추후 연결됩니다.</p></div></template>
+
+<template>
+  <div class="page home-page">
+    <section class="hero">
+      <span class="eyebrow">오래된 이야기를 오늘의 말로</span>
+      <h1>모두의 팔자<span>아이고내팔자야</span></h1>
+      <p>태어난 날을 넣으면 사주 여덟 글자와 올해의 흐름을 펼쳐 드려요.</p>
+      <img class="hero-art" src="/assets/book-pattern.svg" alt="">
+    </section>
+
+    <router-link v-if="last" class="entry-card" to="/result">
+      <span class="entry-icon" aria-hidden="true">命</span>
+      <span><b>{{ last.name }}의 팔자 다시 보기</b><small>{{ last.date }}</small></span>
+      <span aria-hidden="true">→</span>
+    </router-link>
+
+    <form class="card form-card" novalidate @submit.prevent="submit">
+      <div class="section-head">
+        <h2>태어난 날을 알려 주세요</h2>
+        <button v-if="last" type="button" class="text-button" @click="startOver">새로 쓰기</button>
+      </div>
+
+      <fieldset>
+        <legend>달력</legend>
+        <div class="segmented">
+          <label><input v-model="form.calendar" type="radio" value="solar"><span>양력</span></label>
+          <label><input v-model="form.calendar" type="radio" value="lunar"><span>음력</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>생년월일</legend>
+        <div class="date-grid">
+          <label>년<input v-model="form.year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="예: 1965" autocomplete="off"></label>
+          <label>월
+            <select v-model="form.month">
+              <option value="" disabled>월</option>
+              <option v-for="n in 12" :key="n" :value="String(n)">{{ n }}월</option>
+            </select>
+          </label>
+          <label>일
+            <select v-model="form.day">
+              <option value="" disabled>일</option>
+              <option v-for="n in days" :key="n" :value="String(n)">{{ n }}일</option>
+            </select>
+          </label>
+        </div>
+        <label v-if="canBeLeap" class="check-row"><input v-model="form.leap" type="checkbox">윤{{ leapMonth }}월이에요</label>
+        <p v-else-if="form.calendar === 'lunar' && leapMonth" class="hint">{{ form.year }}년에는 윤{{ leapMonth }}월이 있어요. 윤달생이면 {{ leapMonth }}월을 고르세요.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>태어난 시각</legend>
+        <div class="segmented">
+          <label><input v-model="knowsTime" type="radio" :value="true"><span>알아요</span></label>
+          <label><input v-model="knowsTime" type="radio" :value="false"><span>몰라요</span></label>
+        </div>
+        <template v-if="knowsTime">
+          <div class="time-grid">
+            <label>시<select v-model.number="form.hour"><option v-for="h in hours" :key="h.value" :value="h.value">{{ h.label }}</option></select></label>
+            <label>분<select v-model.number="form.minute"><option v-for="m in minutes" :key="m" :value="m">{{ m }}분</option></select></label>
+          </div>
+          <p class="hint">{{ timeLabel(form.hour, form.minute) }}</p>
+          <label class="field-label">태어난 곳 <small>시각 보정용</small>
+            <select v-model="form.region"><option v-for="region in REGIONS" :key="region.key" :value="region.key">{{ region.name }}</option></select>
+          </label>
+        </template>
+        <p v-else class="hint">시각을 모르면 시주(태어난 시의 두 글자) 없이 여섯 글자로 풀어요.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>성별</legend>
+        <div class="segmented">
+          <label><input v-model="form.gender" type="radio" value="female"><span>여성</span></label>
+          <label><input v-model="form.gender" type="radio" value="male"><span>남성</span></label>
+        </div>
+        <p class="hint">대운(10년 단위 흐름)이 흐르는 방향을 정할 때만 써요.</p>
+      </fieldset>
+
+      <label class="field-label">별명 <small>선택 · 화면에만 보여요</small>
+        <input v-model="form.nickname" maxlength="12" placeholder="예: 우리 엄마" autocomplete="off">
+      </label>
+
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <button class="button primary" type="submit">내 팔자 보기 <span aria-hidden="true">→</span></button>
+    </form>
+
+    <p class="footnote">입력한 생년월일은 이 기기에만 저장되고 밖으로 보내지 않아요. 재미로 보는 운세이며 과학적 근거가 있는 예측이 아니에요.</p>
+  </div>
+</template>

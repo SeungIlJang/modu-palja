@@ -1,2 +1,95 @@
-<script setup>import { onMounted, ref } from 'vue';import { state } from '../stores/app.js';import { getSaju } from '../services/fortune.js';import { unlockReadings } from '../services/unlock.js';import ReadingCard from '../components/ReadingCard.vue';const result=ref(null),unlocked=ref(false),open=ref(false);onMounted(async()=>result.value=await getSaju(state.input));async function unlock(){if(!unlocked.value)unlocked.value=await unlockReadings();open.value=unlocked.value}</script>
-<template><div v-if="result" class="page"><div class="page-heading"><router-link class="back" to="/result">← 결과 홈</router-link><span class="eyebrow">사주 상세</span><h1>내 안의 다섯 기운</h1><p>많고 적음은 우열이 아니라 특징을 보는 한 방법이에요.</p></div><section class="card"><div class="section-head"><h2>오행 분포</h2><span class="eyebrow">8글자 기준</span></div><div v-for="item in result.elements" :key="item.key" class="element-row"><span class="element-name" :class="`element-${item.key}`"><img :src="`/assets/element-${item.key}.svg`" alt="" width="28" height="28">{{item.label}}</span><div class="bar-track"><div class="bar-fill" :class="`fill-${item.key}`" :style="{width:`${item.count/8*100}%`}"></div></div><strong>{{item.count}}</strong></div><div class="balance-grid"><p><small>많은 기운</small><b>{{result.strong}}</b></p><p><small>부족한 기운</small><b>{{result.weak}}</b></p></div></section><h2 class="section-title">성향 풀이</h2><ReadingCard v-for="reading in result.featured" :key="reading.title" :reading="reading" eyebrow="풀이와 근거"/><section class="card"><h2>대운의 흐름</h2><p class="hint">10년씩 가로로 넘겨 보세요.</p><div class="timeline"><div v-for="decade in result.decades" :key="decade.age" class="decade" :class="{current:decade.current}"><span>{{decade.age}}</span><b>{{decade.name}}</b><small v-if="decade.current">현재 구간</small></div></div></section><h2 class="section-title">올해 운</h2><ReadingCard :reading="result.yearReading" eyebrow="올해의 흐름"/><section class="card locked-card"><div class="section-head"><h2>더 자세한 풀이</h2><span class="seal">{{result.locked.length}}가지</span></div><template v-if="!open"><ul class="locked-list"><li v-for="item in result.locked" :key="item.title"><span>{{item.title}}</span><span>내용 가림 ▧</span></li></ul><p class="hint">눌러서 자세한 내용을 확인해 보세요.</p><button class="button primary" @click="unlock">{{unlocked?'풀이 다시 펼치기':`광고 보고 풀이 ${result.locked.length}가지 열기`}}</button></template><template v-else><ReadingCard v-for="item in result.locked" :key="item.title" :reading="item"/><button class="button secondary" @click="open=false">상세 풀이 접기 ↑</button></template></section><p class="footnote">광고 연동 전에는 버튼을 누르면 바로 열립니다.</p></div></template>
+<script setup>
+import { computed } from 'vue'
+import ElementBars from '../components/ElementBars.vue'
+import { currentResult, tenGodCounts } from '../services/sajuResult.js'
+
+const result = currentResult
+const groups = computed(() => result.value && !result.value.error ? tenGodCounts(result.value) : [])
+const known = computed(() => result.value?.pillars?.filter(Boolean) ?? [])
+const daeunNote = computed(() => {
+  const d = result.value?.daeun
+  if (!d) return ''
+  return `${d.forward ? '순행' : '역행'} · 태어난 때부터 ${d.forward ? '다음' : '앞'} 절기(${d.fromTerm})까지의 날 수를 3으로 나눠, 만 ${d.start}세 무렵부터 10년씩 바뀌어요.`
+})
+</script>
+
+<template>
+  <div v-if="result?.error" class="page">
+    <p class="card state-card" role="alert">{{ result.error }}</p>
+    <router-link class="button primary" to="/">다시 입력하기</router-link>
+  </div>
+  <div v-else-if="result" class="page">
+    <div class="page-heading">
+      <router-link class="back" to="/result">← 결과 홈</router-link>
+      <span class="eyebrow">사주 자세히</span>
+      <h1>내 안의 다섯 기운</h1>
+    </div>
+
+    <section class="card">
+      <div class="section-head"><h2>오행 분포</h2><span class="eyebrow">{{ result.total }}글자 기준</span></div>
+      <ElementBars :elements="result.elements" :total="result.total" />
+    </section>
+
+    <section class="card">
+      <h2>십성 · 나와 다른 글자의 관계</h2>
+      <p class="hint">일간(태어난 날의 천간)을 '나'로 두고, 나머지 글자가 나를 돕는지, 내가 다스리는지 등을 열 가지 이름으로 나눠요. 지지는 그 속의 주된 기운(본기)으로 봐요.</p>
+      <div v-for="group in groups" :key="group.key" class="god-group">
+        <div class="god-head"><b>{{ group.name }}</b><strong>{{ group.count }}</strong></div>
+        <small>{{ group.meaning }}</small>
+        <p class="god-detail">
+          <span v-for="god in group.detail" :key="god.key">{{ god.reading }}({{ god.hanja }}) {{ god.count }} · {{ god.meaning }}</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>기둥별로 보기</h2>
+      <div class="pillar-table" role="table" aria-label="기둥별 십성, 십이운성, 지장간">
+        <div class="pillar-table-row head" role="row">
+          <span role="columnheader">기둥</span><span role="columnheader">천간</span><span role="columnheader">지지</span><span role="columnheader">십이운성</span>
+        </div>
+        <div v-for="pillar in known" :key="pillar.key" class="pillar-table-row" role="row">
+          <span role="rowheader"><b>{{ pillar.label }}</b><small>{{ pillar.name }} {{ pillar.reading }}</small></span>
+          <span role="cell">{{ pillar.stem.hanja }} {{ pillar.key === 'day' ? '나' : pillar.stem.tenGod.reading }}</span>
+          <span role="cell">{{ pillar.branch.hanja }} {{ pillar.branch.tenGod.reading }}</span>
+          <span role="cell">{{ pillar.branch.stage.reading }}<small>{{ pillar.branch.stage.meaning }}</small></span>
+        </div>
+      </div>
+      <details class="fold">
+        <summary>지장간(지지 속에 숨은 천간) 보기</summary>
+        <ul class="plain-list">
+          <li v-for="pillar in known" :key="pillar.key">
+            <b>{{ pillar.label }} {{ pillar.branch.hanja }}({{ pillar.branch.reading }})</b>:
+            {{ pillar.branch.hiddenStems.map(s => `${s.hanja}${s.reading} ${s.tenGod.reading}`).join(' · ') }}
+          </li>
+        </ul>
+        <p class="hint">마지막 글자가 본기예요. 국내에서 흔히 쓰는 지장간 표를 따랐어요.</p>
+      </details>
+      <p class="hint">십이운성은 일간의 기운이 각 지지에서 어느 단계에 있는지를 사람의 한살이에 빗댄 이름이에요.</p>
+    </section>
+
+    <section class="card">
+      <h2>대운의 흐름</h2>
+      <p class="hint">{{ daeunNote }} 옆으로 넘겨 보세요.</p>
+      <div class="timeline">
+        <div v-for="period in result.daeun.periods" :key="period.order" class="decade" :class="{ current: period.order === result.currentDaeun?.order }">
+          <span>만 {{ period.age }}세 · {{ period.year }}년~</span>
+          <b lang="zh-Hant">{{ period.name }}</b>
+          <span>{{ period.reading }} · {{ period.stem.tenGod.reading }}/{{ period.branch.tenGod.reading }}</span>
+          <small v-if="period.order === result.currentDaeun?.order">지금 지나는 대운</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>올해 운 · {{ result.seun.year }}년</h2>
+      <p class="seun-line"><b lang="zh-Hant">{{ result.seun.name }}</b> {{ result.seun.reading }}년</p>
+      <ul class="plain-list">
+        <li>천간 {{ result.seun.stem.hanja }}({{ result.seun.stem.reading }}): 나에게 {{ result.seun.stem.tenGod.reading }}, {{ result.seun.stem.tenGod.meaning }}</li>
+        <li>지지 {{ result.seun.branch.hanja }}({{ result.seun.branch.reading }}·{{ result.seun.branch.animal }}): 나에게 {{ result.seun.branch.tenGod.reading }}, 십이운성 {{ result.seun.branch.stage.reading }}({{ result.seun.branch.stage.meaning }})</li>
+      </ul>
+    </section>
+
+    <p class="footnote">재미로 보는 운세이며 과학적 근거가 있는 예측이 아니에요.</p>
+  </div>
+</template>
