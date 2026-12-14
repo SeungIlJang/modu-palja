@@ -13,7 +13,7 @@ npm run build
 
 Vite 8은 Node.js 20.19 이상 또는 22.12 이상을 요구합니다.
 
-## 지금 되는 것 (3단계까지)
+## 지금 되는 것 (4단계까지)
 
 - **입력**: 양력/음력, 윤달(그해 윤달이 있는 달에서만 고를 수 있음), 시·분 또는 "몰라요", 태어난 곳(시각 보정용), 성별(대운 방향용), 별명(선택).
   - 이전에 본 사람은 첫 화면의 "다시 보기" 한 번으로 결과가 열립니다.
@@ -24,7 +24,35 @@ Vite 8은 Node.js 20.19 이상 또는 22.12 이상을 요구합니다.
 
 - **토정비결**: 음력 생일과 보려는 해(작년·올해·내년)로 144괘 중 하나를 짓고 총운, 열두 달 풀이, 사람마다 다른 문장 두 개를 보여 줘요. 27괘는 국립중앙도서관 필사본 원문(쪽 번호 표시)을 함께 보여 주고, 나머지는 "괘의 원리로 새로 씀"이라고 적어요. 작괘 과정도 펼쳐 볼 수 있어요. 규칙은 `docs/CALCULATION.md`, 글 방침은 `docs/READINGS.md`.
 
-아직 없는 것: 사주 풀이 문장·공유·보상형 광고·OTA 업데이트(4단계), Android/iOS 프로젝트.
+- **사주 풀이**: 칭호와 일간 풀이는 결과 홈에 늘 열려 있고(『滴天髓』 원문 포함), 오행·십성·대운·세운 풀이는 사주 자세히 화면에서 보상형 광고로 열어요. 토정비결 총운과 열두 달도 같은 잠금을 써요. 한 번 연 사람은 다시 광고 없이 열려요.
+- **공유**: 이미지 카드와 링크. 칭호·일간·오행 개수·올해 한 줄만 담고 생년월일과 여덟 글자는 담지 않아요. 링크는 `?d=코드`로 열려 친구 화면(`#/shared/코드`)을 보여 줘요.
+- **OTA 업데이트**: 앱이 켜질 때 사이트의 `ota/latest.json`을 읽어 새 웹 번들을 받아요(@capgo/capacitor-updater, 자동 업데이트 끔). 배포는 `.github/workflows/deploy.yml`.
+- **글꼴**: Noto Sans/Serif KR을 앱이 쓰는 글자(2,805자)로 잘라 33MB → 1.1MB. 글이 바뀌면 `npm run fonts`(fonttools 필요)를 다시 돌려요. 원본은 `fonts-src/`.
+
+아직 없는 것: Android/iOS 네이티브 프로젝트(아래 "직접 해야 하는 일").
+
+## 모두의 인성측정에서 가져온 코드
+
+| 이 앱 파일 | 가져온 곳 | 바꾼 점 |
+|---|---|---|
+| `src/utils/reward.js`, `src/utils/platform.js`, `src/utils/shareMethod.js`, `src/utils/liveUpdate.js`, `src/stores/update.js`, `src/services/rewardedAd.js` | 같은 이름 파일 | 그대로 |
+| `src/services/rewardGate.js` | `services/rewardGate.js` | 주석만 |
+| `src/services/nativeShare.js` | `services/nativeShare.js` | 공유 창 제목 |
+| `src/services/liveUpdate.js` | `services/liveUpdate.js` | "바로 적용해도 되는 때"를 입력 화면으로 |
+| `src/utils/readingTeaser.js` | `utils/wealthTeaser.js` | 잠긴 풀이 목록과 버튼 문구만 남김 |
+| `src/services/shareCode.js` | `services/shareCode.js` | base64url 방식만 쓰고 담는 내용은 새로 정함 |
+| `src/utils/shareCard.js`, `src/components/ShareButton.vue` | `utils/shareCard.js`, `views/ResultView.vue`의 공유 부분 | 그림은 새로, 공유 흐름은 그대로 |
+| `src/components/VersionLine.vue`, `UpdateBanner.vue` | 같은 이름 컴포넌트 | 색을 이 앱 토큰으로 |
+| `scripts/ota-publish.mjs`, `.github/workflows/deploy.yml`, `vite.config.js`의 사이트 주소·OTA 버전 부분 | 같은 파일 | 링크 미리보기 페이지 생성은 뺌 |
+| `tests/reward.test.js`, `tests/shareMethod.test.js`, `tests/liveUpdate.test.js` | 같은 이름 테스트 | 그대로 |
+
+## 직접 해야 하는 일
+
+1. **Node.js 22 이상 설치**: Capacitor CLI가 Node 22를 요구해서 이 PC(20.16)에서는 `npx cap add android`가 막혀요. 설치 후 `npm run build && npx cap add android`(맥에서는 `npx cap add ios`).
+2. **AdMob**: 앱 ID와 보상형 광고 단위 ID(Android, iOS)를 발급받아 알려 주세요. 받으면 `package.json`의 `ads`에 넣고, `capacitor.config.ts`의 `includePlugins`에 `@capacitor-community/admob`을 더하고, AndroidManifest.xml·Info.plist에 앱 ID를 넣어요. 그 전에는 광고 없이 풀이가 바로 열려요.
+3. **GitHub 저장소와 Pages**: `package.json`의 `homepage`를 `https://seungiljang.github.io/modu-palja/`로 두었어요. 다른 주소면 알려 주세요. 공유 링크와 OTA가 이 주소를 써요.
+4. **스토어 등록**: 플레이 콘솔·앱스토어 커넥트 등록, 개인정보처리방침 URL(입력 정보는 기기에만 저장, 광고 SDK는 광고 식별자를 쓸 수 있음).
+5. **(선택) KASI API 키**: `KASI_SERVICE_KEY=... npm run fetch:kasi` 후 `npm test`로 만세력을 공식 자료와 대조.
 
 ## 계산
 

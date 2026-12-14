@@ -2,6 +2,27 @@
   "name": "modu-palja",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://seungiljang.github.io/modu-palja/",
+  "playStore": {
+    "package": "com.moduseries.palja",
+    "live": false
+  },
+  "appStore": {
+    "id": "",
+    "live": false
+  },
+  "ads": {
+    "testing": false,
+    "android": {
+      "rewarded": ""
+    },
+    "ios": {
+      "rewarded": ""
+    }
+  },
+  "liveUpdate": {
+    "nativeApi": 1
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -9,12 +30,18 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
     "build:calendar": "node scripts/build-calendar.mjs",
-    "fetch:kasi": "node scripts/fetch-kasi.mjs"
+    "fetch:kasi": "node scripts/fetch-kasi.mjs",
+    "ota:publish": "node scripts/ota-publish.mjs",
+    "fonts": "python scripts/subset-fonts.py"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
     "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
+    "@capgo/capacitor-updater": "^8.54.3",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },

@@ -1,4 +1,5 @@
 <script setup>
+const BASE = import.meta.env.BASE_URL
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { displayName, removePerson, showPerson, store } from '../stores/people.js'
@@ -23,7 +24,7 @@ function remove(id) {
     </div>
 
     <div v-if="!store.people.length" class="card empty-state">
-      <img src="/assets/empty-book.svg" alt="" width="124" height="124">
+      <img :src="`${BASE}assets/empty-book.svg`" alt="" width="124" height="124">
       <h2>아직 저장한 사람이 없어요</h2>
       <p>결과 화면에서 "이 사람 저장하기"를 누르면 여기에 모여요.</p>
       <router-link class="button primary" to="/">팔자 보러 가기</router-link>

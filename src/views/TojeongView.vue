@@ -4,6 +4,7 @@ import { STEMS, BRANCHES } from '../calendar/ganzhi.js'
 import { currentResult, thisYear } from '../services/sajuResult.js'
 import { tojeongFor } from '../services/tojeongResult.js'
 import { QUOTE_SOURCE } from '../tojeong/reading.js'
+import RewardGate from '../components/RewardGate.vue'
 
 const year = ref(thisYear())
 const years = computed(() => [thisYear() - 1, thisYear(), thisYear() + 1])
@@ -11,6 +12,7 @@ const data = computed(() => tojeongFor(currentResult.value, year.value))
 const reading = computed(() => data.value?.reading)
 const gwae = computed(() => data.value?.gwae)
 const pillar = p => `${STEMS[p.stem].hanja}${BRANCHES[p.branch].hanja}(${STEMS[p.stem].reading}${BRANCHES[p.branch].reading})`
+const sections = computed(() => reading.value ? [{ label: `${year.value}년 총운과 나에게 맞춘 한마디`, count: 1 }, { label: '열두 달 풀이', count: 12 }] : [])
 const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '가을', '가을', '겨울', '겨울', '겨울']
 </script>
 
@@ -47,22 +49,28 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
         </blockquote>
         <p v-else class="basis-note">{{ reading.basis }}</p>
 
-        <p class="summary">{{ reading.summary }}</p>
-        <ul class="personal">
-          <li v-for="line in reading.personal" :key="line">{{ line }}</li>
-        </ul>
-        <p class="advice"><b>한마디</b> {{ reading.advice }}</p>
       </section>
 
-      <section class="card">
-        <span class="eyebrow">열두 달 (음력)</span>
-        <ol class="month-list">
-          <li v-for="m in reading.months" :key="m.month" :class="{ birth: m.birthMonth }">
-            <span class="month-name">{{ m.month }}월<small>{{ seasons[m.month - 1] }}</small></span>
-            <span>{{ m.text }}<em v-if="m.birthMonth" class="birth-tag">생일이 든 달</em></span>
-          </li>
-        </ol>
-      </section>
+      <RewardGate :sections="sections">
+        <section class="card">
+          <span class="eyebrow">{{ year }}년 총운</span>
+          <p class="summary">{{ reading.summary }}</p>
+          <ul class="personal">
+            <li v-for="line in reading.personal" :key="line">{{ line }}</li>
+          </ul>
+          <p class="advice"><b>한마디</b> {{ reading.advice }}</p>
+        </section>
+
+        <section class="card">
+          <span class="eyebrow">열두 달 (음력)</span>
+          <ol class="month-list">
+            <li v-for="m in reading.months" :key="m.month" :class="{ birth: m.birthMonth }">
+              <span class="month-name">{{ m.month }}월<small>{{ seasons[m.month - 1] }}</small></span>
+              <span>{{ m.text }}<em v-if="m.birthMonth" class="birth-tag">생일이 든 달</em></span>
+            </li>
+          </ol>
+        </section>
+      </RewardGate>
 
       <details class="card calc-info">
         <summary>괘는 이렇게 지었어요</summary>

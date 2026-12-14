@@ -2,12 +2,16 @@
 import { computed } from 'vue'
 import { ELEMENTS } from '../calendar/ganzhi.js'
 import PillarBoard from '../components/PillarBoard.vue'
+import QuoteBlock from '../components/QuoteBlock.vue'
+import ShareButton from '../components/ShareButton.vue'
+import { sajuReading } from '../saju/reading.js'
 import { currentResult } from '../services/sajuResult.js'
 import { saveCurrent, store } from '../stores/people.js'
 
 const result = currentResult
 const saved = computed(() => Boolean(store.current?.savedId))
 const day = computed(() => result.value?.pillars[1])
+const reading = computed(() => result.value && !result.value.error ? sajuReading(result.value) : null)
 </script>
 
 <template>
@@ -33,6 +37,19 @@ const day = computed(() => result.value?.pillars[1])
       </ul>
     </section>
 
+    <section class="card day-reading">
+      <span class="eyebrow">나의 칭호 · 무료로 펼쳐 둔 풀이</span>
+      <h2>{{ reading.title.text }}</h2>
+      <p class="hint">일간 {{ reading.dayMaster.stem.hanja }}({{ reading.dayMaster.stem.reading }}) · {{ reading.dayMaster.image }}</p>
+      <QuoteBlock :quote="reading.dayMaster.quote" />
+      <p>{{ reading.dayMaster.text }}</p>
+      <ul class="plain-list">
+        <li><b>잘하는 것</b> {{ reading.dayMaster.good }}</li>
+        <li><b>살필 것</b> {{ reading.dayMaster.watch }}</li>
+      </ul>
+      <p class="hint">칭호는 가장 많은 오행과 일간으로 짓는 이 앱의 놀이 규칙이에요. 풀이 글은 이 앱이 새로 썼어요.</p>
+    </section>
+
     <section class="card year-summary">
       <span class="eyebrow">올해의 한 줄 · {{ result.seun.year }}년</span>
       <h2>{{ result.seun.name }}({{ result.seun.reading }})년은 나에게 {{ result.seun.stem.tenGod.reading }}({{ result.seun.stem.tenGod.hanja }})의 해예요.</h2>
@@ -56,6 +73,7 @@ const day = computed(() => result.value?.pillars[1])
       <button class="button secondary" type="button" :disabled="saved" @click="saveCurrent">{{ saved ? '저장했어요 ✓' : '이 사람 저장하기' }}</button>
       <router-link class="button secondary" to="/">다른 날짜 보기</router-link>
     </div>
+    <ShareButton :result="result" :reading="reading" />
 
     <details class="card calc-info">
       <summary>어떻게 계산했나요?</summary>

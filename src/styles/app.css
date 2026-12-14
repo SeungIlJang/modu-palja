@@ -1366,3 +1366,15 @@ input[type=number],input[type=text],.field-label input,select {
 .month-name { font-weight:700; display:flex; flex-direction:column; }
 .month-name small { font-weight:400; color:var(--muted); }
 .birth-tag { display:inline-block; margin-left:var(--length-6); font-style:normal; font-size:var(--font-small); color:var(--accent); font-weight:700; }
+
+/* 4단계: 잠긴 풀이 */
+.reward-gate h2 { margin:var(--length-6) 0 var(--length-10); }
+.gate-list { list-style:none; margin:0 0 var(--length-12); padding:0; }
+.gate-list li { display:flex; justify-content:space-between; gap:var(--length-8); padding:var(--length-8) 0; border-top:1px solid var(--surface-2); }
+.gate-list b { color:var(--accent); }
+.reward-gate .button { width:100%; }
+.reading-row { padding:var(--length-10) 0; border-top:1px solid var(--surface-2); }
+.reading-row p { margin:var(--length-4) 0 0; }
+.day-reading h2 { margin:var(--length-6) 0 var(--length-4); }
+.share-box { display:grid; gap:var(--length-8); }
+.share-box .button { width:100%; }

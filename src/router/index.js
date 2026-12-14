@@ -10,6 +10,7 @@ const router = createRouter({
     { path: '/result', component: () => import('../views/ResultView.vue'), meta: { needsResult: true } },
     { path: '/saju', component: () => import('../views/SajuView.vue'), meta: { needsResult: true } },
     { path: '/tojeong', component: () => import('../views/TojeongView.vue'), meta: { needsResult: true } },
+    { path: '/shared/:code', component: () => import('../views/SharedView.vue') },
     { path: '/people', component: () => import('../views/PeopleView.vue') },
     { path: '/settings', component: () => import('../views/SettingsView.vue') },
     { path: '/licenses', component: () => import('../views/LicensesView.vue') },

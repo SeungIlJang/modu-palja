@@ -1,5 +1,6 @@
 <script setup>
 import { DEFAULT_SETTINGS, store } from '../stores/people.js'
+import VersionLine from '../components/VersionLine.vue'
 
 const s = store.settings
 const resetCalculation = () => Object.assign(store.settings, {
@@ -52,5 +53,6 @@ const resetCalculation = () => Object.assign(store.settings, {
     </section>
 
     <p class="footnote">이 앱은 전통 문화를 재미로 살펴보는 오락용 서비스예요. 운세는 과학적 근거가 있는 예측이 아니며, 중요한 결정을 대신하지 않아요. 입력한 정보는 이 기기에만 저장돼요.</p>
+    <VersionLine />
   </div>
 </template>

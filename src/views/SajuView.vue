@@ -1,10 +1,15 @@
 <script setup>
 import { computed } from 'vue'
 import ElementBars from '../components/ElementBars.vue'
+import QuoteBlock from '../components/QuoteBlock.vue'
+import RewardGate from '../components/RewardGate.vue'
+import { lockedSections, sajuReading } from '../saju/reading.js'
 import { currentResult, tenGodCounts } from '../services/sajuResult.js'
 
 const result = currentResult
 const groups = computed(() => result.value && !result.value.error ? tenGodCounts(result.value) : [])
+const reading = computed(() => result.value && !result.value.error ? sajuReading(result.value) : null)
+const sections = computed(() => reading.value ? lockedSections(reading.value) : [])
 const known = computed(() => result.value?.pillars?.filter(Boolean) ?? [])
 const daeunNote = computed(() => {
   const d = result.value?.daeun
@@ -24,6 +29,38 @@ const daeunNote = computed(() => {
       <span class="eyebrow">사주 자세히</span>
       <h1>내 안의 다섯 기운</h1>
     </div>
+
+    <RewardGate :sections="sections">
+      <section class="card">
+        <h2>오행 풀이</h2>
+        <QuoteBlock :quote="reading.elementsQuote" />
+        <div v-for="item in reading.elements" :key="item.key" class="reading-row">
+          <b>{{ item.element.reading }}({{ item.element.hanja }}) · {{ item.element.meaning }} {{ item.count }}개 · {{ item.levelName }}</b>
+          <p>{{ item.text }}</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2>십성 풀이</h2>
+        <QuoteBlock :quote="reading.tenGodsQuote" />
+        <div v-for="item in reading.tenGods" :key="item.key" class="reading-row">
+          <b>{{ item.name }} {{ item.count }}개 · {{ item.levelName }}</b>
+          <p>{{ item.text }}</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2>대운과 올해 운 풀이</h2>
+        <QuoteBlock :quote="reading.luckQuote" />
+        <div v-if="reading.daeun" class="reading-row">
+          <b>지금 대운 {{ reading.daeun.period.name }}({{ reading.daeun.period.reading }}) · {{ reading.daeun.god.reading }}({{ reading.daeun.god.hanja }})의 10년</b>
+          <p>{{ reading.daeun.text }}</p>
+        </div>
+        <div class="reading-row">
+          <b>{{ reading.seun.year }}년 · {{ reading.seun.god.reading }}({{ reading.seun.god.hanja }})의 해</b>
+          <p>{{ reading.seun.text }}</p>
+        </div>
+        <p class="hint">'많음·알맞음·적음' 기준(8글자 중 개수)과 대운을 천간 십성으로 보는 방식은 이 앱의 풀이 규칙이에요.</p>
+      </section>
+    </RewardGate>
 
     <section class="card">
       <div class="section-head"><h2>오행 분포</h2><span class="eyebrow">{{ result.total }}글자 기준</span></div>

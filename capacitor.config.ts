@@ -5,6 +5,19 @@ const config: CapacitorConfig = {
   appName: '모두의 팔자',
   webDir: 'dist',
   backgroundColor: '#F6F0E4',
-  server: { androidScheme: 'https' }
+  server: { androidScheme: 'https' },
+  // 광고 플러그인(@capacitor-community/admob)은 AdMob 앱 ID가 생기기 전까지 넣지 않는다.
+  // ID 없이 넣으면 앱이 켜지자마자 꺼진다(모두의 인성측정에서 겪은 일). ID를 받으면 이 목록에 추가하고
+  // AndroidManifest.xml / Info.plist에 앱 ID를 넣는다. 그 전에는 광고 없이 풀이가 바로 열린다.
+  android: {
+    includePlugins: ['@capacitor/filesystem', '@capacitor/share', '@capgo/capacitor-updater'],
+  },
+  ios: {
+    includePlugins: ['@capacitor/filesystem', '@capacitor/share', '@capgo/capacitor-updater'],
+  },
+  plugins: {
+    CapacitorUpdater: { autoUpdate: false },
+  },
 }
+
 export default config

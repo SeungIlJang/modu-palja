@@ -1,4 +1,5 @@
 <script setup>
+const BASE = import.meta.env.BASE_URL
 import { computed, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { normalizeDate } from '../calendar/saju.js'
@@ -44,7 +45,7 @@ function startOver() {
       <span class="eyebrow">오래된 이야기를 오늘의 말로</span>
       <h1>모두의 팔자<span>아이고내팔자야</span></h1>
       <p>태어난 날을 넣으면 사주 여덟 글자와 올해의 흐름을 펼쳐 드려요.</p>
-      <img class="hero-art" src="/assets/book-pattern.svg" alt="">
+      <img class="hero-art" :src="`${BASE}assets/book-pattern.svg`" alt="">
     </section>
 
     <router-link v-if="last" class="entry-card" to="/result">
