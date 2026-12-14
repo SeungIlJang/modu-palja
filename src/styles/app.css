@@ -1390,3 +1390,14 @@ input[type=number],input[type=text],.field-label input,select {
 .day-reading h2 { margin:var(--length-6) 0 var(--length-4); }
 .share-box { display:grid; gap:var(--length-8); }
 .share-box .button { width:100%; }
+
+/* 한자 위 한글 읽기(루비). 제목 줄 간격이 벌어지지 않게 위쪽 여유만 둔다. */
+.has-ruby { line-height:1.6; }
+.hanja-text ruby { ruby-position:over; }
+.hanja-text rt {
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:max(.52em, 12px);
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:0;
+}

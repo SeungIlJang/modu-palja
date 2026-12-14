@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { ELEMENTS } from '../calendar/ganzhi.js'
 import PillarBoard from '../components/PillarBoard.vue'
 import QuoteBlock from '../components/QuoteBlock.vue'
+import HanjaText from '../components/HanjaText.vue'
 import ShareButton from '../components/ShareButton.vue'
 import YearPick from '../components/YearPick.vue'
 import { sajuReading } from '../saju/reading.js'
@@ -31,7 +32,7 @@ const reading = computed(() => result.value && !result.value.error ? sajuReading
         <span class="eyebrow">사주팔자</span>
         <span class="seal" aria-hidden="true">팔자</span>
       </div>
-      <h2>{{ day.name }}일에 태어난 {{ result.dayMaster.reading }}{{ ELEMENTS[day.stem.element].reading }} · {{ result.dayMaster.meaning }}</h2>
+      <h2 class="has-ruby"><HanjaText :text="day.name" :reading="day.reading" />일에 태어난 {{ result.dayMaster.reading }}{{ ELEMENTS[day.stem.element].reading }} · {{ result.dayMaster.meaning }}</h2>
       <PillarBoard :pillars="result.pillars" />
       <ul v-if="result.notes.length" class="note-list">
         <li v-for="note in result.notes" :key="note">{{ note }}</li>
@@ -54,7 +55,7 @@ const reading = computed(() => result.value && !result.value.error ? sajuReading
     <section class="card year-summary">
       <span class="eyebrow">{{ fortuneYearName }}의 한 줄 · {{ result.seun.year }}년</span>
       <YearPick />
-      <h2>{{ result.seun.name }}({{ result.seun.reading }})년은 나에게 {{ result.seun.stem.tenGod.reading }}({{ result.seun.stem.tenGod.hanja }})의 해예요.</h2>
+      <h2 class="has-ruby"><HanjaText :text="result.seun.name" :reading="result.seun.reading" />년은 나에게 {{ result.seun.stem.tenGod.reading }}({{ result.seun.stem.tenGod.hanja }})의 해예요.</h2>
       <p class="hint">{{ result.seun.stem.tenGod.reading }}: {{ result.seun.stem.tenGod.meaning }}. 해의 기운은 그해 입춘부터 바뀌어요.</p>
     </section>
 
