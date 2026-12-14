@@ -121,7 +121,8 @@ const daeunNote = computed(() => {
       <p class="hint">{{ daeunNote }} 지난 대운과 다음 대운은 옆으로 넘겨 보세요.</p>
       <div ref="timeline" class="timeline">
         <div v-for="period in result.daeun.periods" :key="period.order" class="decade" :class="{ current: period.order === result.currentDaeun?.order }">
-          <span>만 {{ period.age }}세 · {{ period.year }}년~</span>
+          <span class="decade-age">만 {{ period.age }}세</span>
+          <span class="decade-years">{{ period.year }}~{{ period.year + 9 }}년</span>
           <b lang="zh-Hant">{{ period.name }}</b>
           <span>{{ period.reading }} · {{ period.stem.tenGod.reading }}/{{ period.branch.tenGod.reading }}</span>
           <small v-if="period.order === result.currentDaeun?.order">{{ result.seun.year === thisYear() ? '지금' : `${result.seun.year}년에` }} 지나는 대운</small>
