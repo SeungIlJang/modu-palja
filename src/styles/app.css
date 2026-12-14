@@ -240,30 +240,31 @@ p {
 
 .hero {
   position:relative;
-  min-height:var(--length-225);
-  padding:var(--length-26) var(--length-18) var(--length-16);
+  padding:var(--length-18) var(--length-18) var(--length-16);
   overflow:hidden;
   background:var(--surface-2);
   border-radius:var(--radius);
   border:var(--length-1) solid var(--line);
 }
 
+/* 한 줄 문구. 강조 부분만 붉게, 왼쪽에 얇은 붉은 선을 둘러 책갈피처럼 보이게 한다. */
 .hero h1 {
   position:relative;
   z-index:1;
+  margin:0 0 var(--length-8);
+  padding-left:var(--length-12);
+  border-left:var(--length-3) solid var(--accent);
   font-family:'Noto Serif KR',serif;
-  font-size:var(--font-display);
-  margin:var(--length-8) 0;
-  line-height:1.22;
-  letter-spacing:-.04em;
+  font-size:calc(var(--font-body) + var(--length-6));
+  line-height:1.35;
+  letter-spacing:-.02em;
+  word-break:keep-all;
 }
 
-.hero h1 span {
-  display:block;
+.hero h1 em {
+  font-style:normal;
   color:var(--accent);
-  font-size:calc(var(--font-body) + var(--length-3));
-  letter-spacing:0;
-  margin-top:var(--length-7);
+  white-space:nowrap;
 }
 
 .hero p {
@@ -271,14 +272,16 @@ p {
   z-index:1;
   max-width:var(--length-265);
   margin:0;
+  color:var(--muted);
 }
 
 .hero-art {
   position:absolute;
-  right:-36px;
-  bottom:-32px;
-  width:var(--length-200);
-  opacity:.35;
+  right:-28px;
+  top:50%;
+  width:var(--length-138);
+  transform:translateY(-50%);
+  opacity:.22;
 }
 
 .form-card {
