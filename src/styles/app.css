@@ -1465,3 +1465,12 @@ input[type=number],input[type=text],.field-label input,select {
 .compat-stem { font-family:'Noto Serif KR',serif; font-size:calc(var(--font-body) + var(--length-10)); line-height:1.5; }
 .compat-person small { color:var(--muted); font-size:var(--font-small); }
 .compat-result h2 { margin:var(--length-4) 0 var(--length-8); }
+
+/* 오늘의 운세 */
+.daily-card { display:block; color:inherit; text-decoration:none; }
+.daily-card.is-link { border-color:var(--accent); }
+.daily-card h2 { margin:var(--length-4) 0 var(--length-8); }
+.daily-card p { margin:0 0 var(--length-8); }
+.daily-card .section-head { align-items:flex-end; }
+.daily-pillar { font-family:'Noto Serif KR',serif; font-size:calc(var(--font-body) + var(--length-4)); color:var(--accent); white-space:nowrap; }
+.daily-page .year-pick { margin-bottom:var(--length-14); }

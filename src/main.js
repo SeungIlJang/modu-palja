@@ -12,6 +12,9 @@ import './styles/app.css'
 const version = loadVersion()
 if (isStoreApp(window)) {
   import('./services/backButton.js').then(({ startBackButton }) => startBackButton()).catch(() => {})
+  // 아침 알림(알림 플러그인이 들어간 앱 빌드에서만 돈다)
+  Promise.all([import('./services/dailyNotify.js'), import('vue'), import('./services/sajuResult.js'), import('./stores/people.js')])
+    .then(([{ startDailyNotify }, { watch }, { currentResult }, { store }]) => startDailyNotify(router, { watch, currentResult, settings: store.settings })).catch(() => {})
   Promise.all([import('./services/liveUpdate.js'), version]).then(([{ startLiveUpdate }, own]) => startLiveUpdate(own)).catch(() => {})
 }
 createApp(App).use(router).mount('#app')

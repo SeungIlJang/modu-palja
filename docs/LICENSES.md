@@ -24,6 +24,7 @@
 | @capacitor-community/admob 8.5.1 | https://github.com/capacitor-community/admob | MIT | 보상형 광고 (AdMob 앱 ID를 받은 뒤 네이티브에 넣음) |
 | @capacitor/app 8.1.2 | https://github.com/ionic-team/capacitor-plugins | MIT | 안드로이드 뒤로 가기 처리 |
 | @capacitor/share 8.0.3, @capacitor/filesystem 8.1.6 | https://github.com/ionic-team/capacitor-plugins | MIT | 앱에서 공유 시트, 공유 이미지 임시 저장 |
+| @capacitor/local-notifications 8.3.1 | https://github.com/ionic-team/capacitor-plugins | MIT | 아침 알림(기기 안에서 예약, 서버 없음) |
 | @capgo/capacitor-updater 8.54.3 | https://github.com/Cap-go/capacitor-updater | MPL-2.0 (파일을 고치지 않고 씀) | 앱의 웹 번들 OTA 업데이트 |
 | fonttools 4.69 (빌드 도구) | https://github.com/fonttools/fonttools | MIT | 글꼴 줄이기 `scripts/subset-fonts.py`. 앱에는 들어가지 않음 |
 

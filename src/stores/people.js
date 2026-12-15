@@ -26,7 +26,8 @@ export const emptyInput = () => ({
 
 export const DEFAULT_SETTINGS = Object.freeze({
   size: 'normal', theme: 'light', reducedMotion: false,
-  dst: DEFAULT_OPTIONS.dst, solarCorrection: true, equationOfTime: DEFAULT_OPTIONS.equationOfTime, zi: DEFAULT_OPTIONS.zi
+  dst: DEFAULT_OPTIONS.dst, solarCorrection: true, equationOfTime: DEFAULT_OPTIONS.equationOfTime, zi: DEFAULT_OPTIONS.zi,
+  notify: false, notifyHour: 8 // 아침 알림(앱에서만)
 })
 
 export const store = reactive({

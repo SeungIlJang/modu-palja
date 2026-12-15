@@ -36,7 +36,8 @@ function monthPillarAt(seconds) {
   return fromStemBranch(mod(2 * (yearStem % 5) + 2 + fromTiger, 10), previous.branch)
 }
 
-const dayPillarOf = (year, month, day) => pillar(julianDay(year, month, day) + 49)
+// 그 날짜의 일진(日辰). 오늘의 운세도 이것을 쓴다.
+export const dayPillarOf = (year, month, day) => pillar(julianDay(year, month, day) + 49)
 
 // Hour branch of a clock time: 자시 is 23:00–01:00.
 const hourBranchOf = (hour, minute) => Math.floor((hour * 60 + minute + 60) / 120) % 12

@@ -3,8 +3,23 @@
 const privacyUrl = `${__SITE_URL__}privacy.html`
 import { DEFAULT_SETTINGS, store } from '../stores/people.js'
 import VersionLine from '../components/VersionLine.vue'
+import { ref } from 'vue'
+import { askPermission, canNotify } from '../services/dailyNotify.js'
 
 const s = store.settings
+
+// 아침 알림: 켤 때 알림 권한을 묻는다. 허용하지 않으면 다시 끈다.
+const notifyAvailable = canNotify()
+const notifyMessage = ref('')
+const hours = [6, 7, 8, 9, 10, 12]
+async function toggleNotify(event) {
+  notifyMessage.value = ''
+  if (!event.target.checked) return (s.notify = false)
+  const granted = await askPermission().catch(() => false)
+  s.notify = granted
+  event.target.checked = granted
+  if (!granted) notifyMessage.value = '알림이 허용되지 않았어요. 기기 설정 > 앱 > 모두의 팔자 > 알림에서 켤 수 있어요.'
+}
 const resetCalculation = () => Object.assign(store.settings, {
   dst: DEFAULT_SETTINGS.dst, solarCorrection: DEFAULT_SETTINGS.solarCorrection,
   equationOfTime: DEFAULT_SETTINGS.equationOfTime, zi: DEFAULT_SETTINGS.zi
@@ -32,6 +47,18 @@ const resetCalculation = () => Object.assign(store.settings, {
         <label v-for="[value, label] in [['light', '밝게'], ['dark', '어둡게'], ['system', '기기 설정']]" :key="value"><input v-model="s.theme" type="radio" :value="value"><span>{{ label }}</span></label>
       </div>
       <label class="toggle-row"><span><b>움직임 줄이기</b><small>화면 전환 효과를 끕니다.</small></span><input v-model="s.reducedMotion" type="checkbox" role="switch"></label>
+    </section>
+
+    <section class="card settings-card">
+      <h2>아침 알림</h2>
+      <template v-if="notifyAvailable">
+        <label class="toggle-row"><span><b>오늘의 운세 알림</b><small>매일 아침 지금 보는 사람의 오늘 운세 한 줄을 알려 드려요. 알림에는 이름과 생년월일이 나오지 않아요.</small></span><input :checked="s.notify" type="checkbox" role="switch" @change="toggleNotify"></label>
+        <label v-if="s.notify" class="field-label">알림 시각
+          <select v-model.number="s.notifyHour"><option v-for="h in hours" :key="h" :value="h">{{ h < 12 ? '오전' : '오후' }} {{ h % 12 === 0 ? 12 : h % 12 }}시</option></select>
+        </label>
+        <p v-if="notifyMessage" class="hint" role="status">{{ notifyMessage }}</p>
+      </template>
+      <p v-else class="hint">아침 알림은 앱에서 켤 수 있어요.</p>
     </section>
 
     <section class="card settings-card">

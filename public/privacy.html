@@ -52,6 +52,7 @@
     <tr><td>입력한 생년월일(양력·음력), 태어난 시각, 성별, 태어난 지역, 별명</td><td>사주를 계산하고 다음에 다시 보여 주기 위해 기기 안(앱 저장소)에만 저장합니다. 기기 밖으로 전송하지 않습니다. 별명은 화면에 표시하는 데만 씁니다.</td></tr>
     <tr><td>저장한 사람 목록</td><td>사용자가 "이 사람 저장하기"를 누른 경우에만 기기에 저장합니다. "저장한 사람" 화면에서 지울 수 있습니다.</td></tr>
     <tr><td>화면·계산 설정</td><td>글자 크기, 화면 테마, 시각 보정 방법 같은 설정을 기기에 저장합니다.</td></tr>
+    <tr><td>아침 알림 예약(앱에서 켠 경우)</td><td>앞으로 14일 동안의 오늘의 운세 한 줄을 기기의 알림 기능에 예약합니다. 알림 내용은 기기 안에서 만들고 서버로 보내지 않으며, 이름과 생년월일은 넣지 않습니다. 설정에서 끄면 예약이 모두 지워집니다.</td></tr>
     <tr><td>풀이를 연 기록</td><td>광고를 보고 연 풀이가 다시 잠기지 않도록, 입력 정보로 만든 짧은 식별값(원래 정보로 되돌릴 수 없는 해시값)을 기기에 저장합니다.</td></tr>
   </table>
   <p>저장된 정보는 앱을 삭제하거나, 웹에서는 브라우저의 사이트 데이터를 지우면 모두 삭제됩니다. 다른 사람의 생년월일을 입력할 때는 그 사람의 동의를 받아 주세요.</p>
@@ -74,6 +75,7 @@
   <h2>5. 기기 권한</h2>
   <ul>
     <li><strong>인터넷:</strong> 앱의 새 버전 확인과 광고 표시에만 사용합니다. 사주와 토정비결 계산은 인터넷 없이도 됩니다.</li>
+    <li><strong>알림:</strong> 사용자가 설정에서 "오늘의 운세 알림"을 켤 때만 요청합니다. 허용하지 않아도 앱의 다른 기능은 그대로 쓸 수 있습니다. 기기를 다시 켠 뒤에도 알림이 이어지도록 부팅 완료 신호를 받습니다.</li>
     <li>카메라, 위치, 연락처, 사진 보관함 권한은 요청하지 않습니다. 태어난 지역은 사용자가 목록에서 직접 고릅니다.</li>
   </ul>
 
@@ -103,7 +105,7 @@
   </ul>
 
   <h2>English summary</h2>
-  <p>"모두의 팔자" is an entertainment app for traditional Korean fortune reading (saju and tojeong bigyeol). It has no accounts and no backend, and the operator collects no personal data. Birth date, birth time, gender, region, nickname, saved people and settings are stored only on the device and are never uploaded; all calculations run on the device. The mobile app may show Google AdMob rewarded ads before a detailed reading; Google then processes the advertising ID, device information and ad interaction data, but never the birth details or results. The website shows no ads. The website and the app's update files are served by GitHub Pages, which may process access logs such as IP addresses. A shared saju link encodes only the day stem, the five element counts and the year; a shared compatibility link encodes only the relation type, the compatibility level and the two day stems. Links never contain the birth date, time, gender, nickname or the eight characters; the compatibility image and message include the two nicknames the user chose. Contact: <a href="https://github.com/SeungIlJang/modu-palja/issues" target="_blank" rel="noopener">GitHub issues</a>.</p>
+  <p>"모두의 팔자" is an entertainment app for traditional Korean fortune reading (saju and tojeong bigyeol). It has no accounts and no backend, and the operator collects no personal data. Birth date, birth time, gender, region, nickname, saved people and settings are stored only on the device and are never uploaded; all calculations run on the device. If the user turns on the morning reminder in the app, two weeks of one-line daily readings are scheduled with the device's local notifications; they contain no name or birth details and nothing is sent to a server. The mobile app may show Google AdMob rewarded ads before a detailed reading; Google then processes the advertising ID, device information and ad interaction data, but never the birth details or results. The website shows no ads. The website and the app's update files are served by GitHub Pages, which may process access logs such as IP addresses. A shared saju link encodes only the day stem, the five element counts and the year; a shared compatibility link encodes only the relation type, the compatibility level and the two day stems. Links never contain the birth date, time, gender, nickname or the eight characters; the compatibility image and message include the two nicknames the user chose. Contact: <a href="https://github.com/SeungIlJang/modu-palja/issues" target="_blank" rel="noopener">GitHub issues</a>.</p>
 </main>
 </body>
 </html>

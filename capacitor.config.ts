@@ -10,13 +10,15 @@ const config: CapacitorConfig = {
   // ID 없이 넣으면 앱이 켜지자마자 꺼진다(모두의 인성측정에서 겪은 일). ID를 받으면 이 목록에 추가하고
   // AndroidManifest.xml / Info.plist에 앱 ID를 넣는다. 그 전에는 광고 없이 풀이가 바로 열린다.
   android: {
-    includePlugins: ['@capacitor/app', '@capacitor/filesystem', '@capacitor/share', '@capgo/capacitor-updater'],
+    includePlugins: ['@capacitor/app', '@capacitor/filesystem', '@capacitor/local-notifications', '@capacitor/share', '@capgo/capacitor-updater'],
   },
   ios: {
-    includePlugins: ['@capacitor/app', '@capacitor/filesystem', '@capacitor/share', '@capgo/capacitor-updater'],
+    includePlugins: ['@capacitor/app', '@capacitor/filesystem', '@capacitor/local-notifications', '@capacitor/share', '@capgo/capacitor-updater'],
   },
   plugins: {
     CapacitorUpdater: { autoUpdate: false },
+    // 아침 알림 아이콘(android/app/src/main/res/drawable/ic_stat_palja.xml)과 색
+    LocalNotifications: { smallIcon: 'ic_stat_palja', iconColor: '#A43D32' },
   },
 }
 

@@ -8,6 +8,9 @@ import { copyInput, displayName, emptyInput, showInput, store } from '../stores/
 import { dateLabel, daysInMonth, leapMonthFor, timeLabel } from '../utils/birthInput.js'
 import { MAX_TOPICS, TOPICS, toggleTopic, topicsOf } from '../saju/topics.js'
 import HanjaText from '../components/HanjaText.vue'
+import DailyCard from '../components/DailyCard.vue'
+import { computeDaily } from '../daily/daily.js'
+import { currentResult } from '../services/sajuResult.js'
 
 const router = useRouter()
 // The form edits its own copy; the result changes only when the form is sent.
@@ -31,6 +34,8 @@ watch(days, value => { if (Number(form.day) > value) form.day = String(value) })
 
 const hours = Array.from({ length: 24 }, (_, h) => ({ value: h, label: `${h < 12 ? '오전' : '오후'} ${h % 12 === 0 ? 12 : h % 12}시` }))
 const minutes = Array.from({ length: 60 }, (_, m) => m)
+// 오늘의 운세: 지금 보는 사람이 있으면 첫 화면 맨 위에 한 장(무료).
+const daily = computed(() => currentResult.value && !currentResult.value.error ? computeDaily(currentResult.value, new Date()) : null)
 const last = computed(() => store.current && { name: displayName(store.current.input), date: dateLabel(store.current.input) })
 
 function submit() {
@@ -55,6 +60,8 @@ function startOver() {
       <p>태어난 날을 넣으면 사주 여덟 글자와 한 해의 흐름을 펼쳐 드려요.</p>
       <img class="hero-art" :src="`${BASE}assets/book-pattern.svg`" alt="">
     </section>
+
+    <DailyCard v-if="daily" :daily="daily" :label="`${last.name}의 오늘`" link />
 
     <router-link v-if="last" class="entry-card" to="/result">
       <span class="entry-icon" aria-hidden="true"><HanjaText text="命" reading="명" /></span>

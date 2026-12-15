@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 알림 표시줄용 단색 아이콘: 펼친 책 모양(이 프로젝트에서 직접 그림). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M3,5.5C5.8,4.6 8.7,4.8 11.2,6.2L11.2,19.4C8.7,18 5.8,17.8 3,18.7Z M12.8,6.2C15.3,4.8 18.2,4.6 21,5.5L21,18.7C18.2,17.8 15.3,18 12.8,19.4Z" />
+</vector>
