@@ -49,3 +49,32 @@ test('잠금 카드: 실제 풀이 수만 세고, 버튼은 하는 일을 그대
   assert.equal(openLabel({ total: 7, hasAds: false, unlocked: false }), '풀이 7가지 열기')
   for (const label of [openLabel({ total: 3, hasAds: true }), openLabel({ total: 3, hasAds: false })]) assert.doesNotMatch(label, /눌러|클릭/)
 })
+
+test('궁합 공유 코드: 관계·단계·두 일간만 담고 되살린다', async () => {
+  const { encodeCompatShare, decodeCompatShare } = await import('../src/services/shareCode.js')
+  const { computeCompat, RELATIONS } = await import('../src/compat/compat.js')
+  const a = computeSaju(birth, {}, { targetYear: 2026 })
+  const b = computeSaju({ ...birth, year: 1992, month: 3, day: 2, gender: 'male' }, {}, { targetYear: 2026 })
+  for (const rel of RELATIONS) {
+    const compat = computeCompat(a, b, rel.key)
+    const code = encodeCompatShare(compat)
+    assert.ok(/^[A-Za-z0-9_-]{4,40}$/.test(code))
+    const bytes = [...Buffer.from(code.replaceAll('-', '+').replaceAll('_', '/'), 'base64')]
+    assert.deepEqual(bytes, [2, RELATIONS.indexOf(rel), compat.level, ...compat.facts.stems])
+    const shared = decodeCompatShare(code)
+    assert.equal(shared.relation.key, rel.key)
+    assert.equal(shared.levelName, compat.levelName)
+    assert.equal(shared.summary, compat.summary)
+    assert.deepEqual(shared.gods.map(g => g.key), compat.gods.map(g => g.key))
+    // 두 종류의 코드는 서로를 받지 않는다
+    assert.equal(decodeShare(code), null)
+  }
+  assert.equal(decodeCompatShare(encodeShare(a)), null)
+})
+
+test('잘못된 궁합 공유 코드는 null', async () => {
+  const { decodeCompatShare } = await import('../src/services/shareCode.js')
+  const make = bytes => Buffer.from(bytes).toString('base64url')
+  for (const bad of [make([2, 9, 3, 0, 1]), make([2, 0, 0, 0, 1]), make([2, 0, 6, 0, 1]), make([2, 0, 3, 10, 1]), make([2, 0, 3, 0]), make([3, 0, 3, 0, 1]), '', null]) assert.equal(decodeCompatShare(bad), null)
+  assert.notEqual(decodeCompatShare(make([2, 0, 3, 0, 1])), null)
+})

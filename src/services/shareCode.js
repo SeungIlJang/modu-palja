@@ -3,9 +3,13 @@
 // 모두의 인성측정 shareCode.js의 base64url 방식을 따랐다.
 import { STEMS, ELEMENT_ORDER, TEN_GODS, tenGod } from '../calendar/ganzhi.js'
 import { sajuTitle, SAJU_TEXTS } from '../saju/reading.js'
+import { LEVELS, RELATIONS, TEXTS, elementRelation, stemsCombine } from '../compat/compat.js'
 
 const VERSION = 1
 const LENGTH = 9
+// 궁합 공유: [2, 관계 번호, 단계(1~5), 첫 사람 일간, 두 번째 사람 일간]. 이름·생년월일·여덟 글자는 담지 않는다.
+const COMPAT_VERSION = 2
+const COMPAT_LENGTH = 5
 
 const toBase64Url = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
 function fromBase64Url(code) {
@@ -36,5 +40,31 @@ export function decodeShare(code) {
     title: sajuTitle({ dayMaster: { ...stem, index: dayStem }, elements }),
     image: SAJU_TEXTS.dayMaster[dayStem].image,
     seun: { year, stem: STEMS[seunStem], god },
+  }
+}
+
+// compat: computeCompat 결과(facts.stems에 두 일간이 있다)
+export function encodeCompatShare(compat) {
+  const relation = RELATIONS.findIndex(item => item.key === compat.relation.key)
+  return toBase64Url([COMPAT_VERSION, relation, compat.level, ...compat.facts.stems])
+}
+
+// 궁합 공유 화면에 필요한 모양으로 되돌린다. 잘못된 링크면 null.
+export function decodeCompatShare(code) {
+  const bytes = fromBase64Url(code)
+  if (!bytes || bytes.length !== COMPAT_LENGTH || bytes[0] !== COMPAT_VERSION) return null
+  const [, relationIndex, level, stemA, stemB] = bytes
+  const relation = RELATIONS[relationIndex]
+  if (!relation || level < 1 || level > 5 || stemA > 9 || stemB > 9) return null
+  const stems = [stemA, stemB].map(index => ({ ...STEMS[index], index }))
+  return {
+    relation,
+    level,
+    levelName: LEVELS[level],
+    summary: TEXTS.summary[relation.key][level],
+    stems,
+    element: elementRelation(stems[0].element, stems[1].element),
+    stemCombo: stemsCombine(stemA, stemB),
+    gods: [TEN_GODS[tenGod(stemA, stemB)], TEN_GODS[tenGod(stemB, stemA)]],
   }
 }

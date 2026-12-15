@@ -4,8 +4,10 @@ import { computeSaju } from '../calendar/saju.js'
 import { ELEMENTS } from '../calendar/ganzhi.js'
 import HanjaText from '../components/HanjaText.vue'
 import RewardGate from '../components/RewardGate.vue'
+import SharePanel from '../components/SharePanel.vue'
 import { RELATIONS, compatFacts, computeCompat, pairSubject } from '../compat/compat.js'
 import { calculationOptions, displayName, store } from '../stores/people.js'
+import { encodeCompatShare } from '../services/shareCode.js'
 import { personKey } from '../stores/unlock.js'
 import { dateLabel } from '../utils/birthInput.js'
 
@@ -32,6 +34,23 @@ const facts = computed(() => compat.value ? compatFacts(compat.value, [left.valu
 const subject = computed(() => left.value && right.value ? pairSubject(personKey(left.value.person.input), personKey(right.value.person.input)) : null)
 const sections = computed(() => compat.value ? compat.value.sections.map(section => ({ label: section.label, count: section.lines.length })) : [])
 const element = result => ELEMENTS[result.dayMaster.element]
+
+// 공유: 링크에는 관계·단계·두 일간만(별명도 빠진다). 문구와 이미지에는 별명이 들어간다. 이름 뒤에 조사를 붙이지 않게 짰다.
+const site = __SITE_URL__
+const shareUrl = computed(() => compat.value ? `${site}?d=${encodeCompatShare(compat.value)}` : '')
+const shareText = computed(() => compat.value ? [`${left.value.name} · ${right.value.name}, ${compat.value.relation.label} 궁합은 "${compat.value.levelName}"래요.`, '우리 둘은 어떤 사이일까? 👇'].join('\n') : '')
+const stemLabel = result => `${result.dayMaster.reading}${element(result).reading}(${result.dayMaster.hanja}${element(result).hanja})`
+async function makeShareFile() {
+  const { compatCardFile } = await import('../utils/shareCard.js')
+  return compatCardFile({
+    people: [left.value, right.value].map(side => ({ name: side.name, hanja: side.result.dayMaster.hanja, label: stemLabel(side.result) })),
+    relation: compat.value.relation.label,
+    levelName: compat.value.levelName,
+    level: compat.value.level,
+    summary: compat.value.summary,
+    siteLabel: site.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+  })
+}
 </script>
 
 <template>
@@ -91,6 +110,8 @@ const element = result => ELEMENTS[result.dayMaster.element]
             <p v-for="line in section.lines" :key="line">{{ line }}</p>
           </section>
         </RewardGate>
+
+        <SharePanel :text="shareText" :url="shareUrl" :make-file="makeShareFile" hint="이미지와 문구에는 두 사람의 별명, 일간, 궁합 단계만 담겨요. 링크에는 별명도 빠져요. 생년월일과 여덟 글자는 보내지 않아요." />
 
         <details class="card calc-info">
           <summary>궁합은 이렇게 봤어요</summary>
