@@ -5,8 +5,10 @@ import { ELEMENTS } from '../calendar/ganzhi.js'
 import HanjaText from '../components/HanjaText.vue'
 import RewardGate from '../components/RewardGate.vue'
 import SharePanel from '../components/SharePanel.vue'
+import YearPick from '../components/YearPick.vue'
 import { RELATIONS, compatFacts, computeCompat, pairSubject } from '../compat/compat.js'
 import { calculationOptions, displayName, store } from '../stores/people.js'
+import { fortuneYear } from '../services/sajuResult.js'
 import { encodeCompatShare } from '../services/shareCode.js'
 import { personKey } from '../stores/unlock.js'
 import { dateLabel } from '../utils/birthInput.js'
@@ -25,12 +27,13 @@ watch(b, value => { if (value === a.value) a.value = people.value.find(p => p.id
 const sajuOf = id => {
   const person = store.people.find(p => p.id === id)
   if (!person) return null
-  const result = computeSaju(person.input, calculationOptions(store.settings, person.input))
+  const result = computeSaju(person.input, calculationOptions(store.settings, person.input), { targetYear: fortuneYear.value })
   return result.error ? null : { person, result, name: displayName(person.input) }
 }
 const left = computed(() => sajuOf(a.value))
 const right = computed(() => sajuOf(b.value))
-const compat = computed(() => relation.value && left.value && right.value && a.value !== b.value ? computeCompat(left.value.result, right.value.result, relation.value) : null)
+const compat = computed(() => relation.value && left.value && right.value && a.value !== b.value ? computeCompat(left.value.result, right.value.result, relation.value, { year: fortuneYear.value }) : null)
+const names = computed(() => [left.value?.name, right.value?.name])
 const facts = computed(() => compat.value ? compatFacts(compat.value, [left.value.name, right.value.name]) : [])
 const subject = computed(() => left.value && right.value ? pairSubject(personKey(left.value.person.input), personKey(right.value.person.input)) : null)
 const sections = computed(() => compat.value ? compat.value.sections.map(section => ({ label: section.label, count: section.lines.length })) : [])
@@ -76,6 +79,7 @@ async function makeShareFile() {
         <label class="field-label">두 번째 사람
           <select v-model="b"><option v-for="p in people" :key="p.id" :value="p.id" :disabled="p.id === a">{{ p.name }} · {{ dateLabel(p.input) }}</option></select>
         </label>
+        <div class="field-label">볼 해 <YearPick /></div>
         <fieldset>
           <legend>어떤 사이인가요</legend>
           <div class="topic-pick two" role="radiogroup" aria-label="관계">
@@ -110,7 +114,10 @@ async function makeShareFile() {
         <RewardGate :sections="sections" :subject="subject" note="한 번 열면 이 두 사람의 궁합은 관계를 바꿔도 다음에 바로 열려요.">
           <section v-for="section in compat.sections" :key="section.label" class="card">
             <span class="eyebrow">{{ section.label }}</span>
-            <p v-for="line in section.lines" :key="line">{{ line }}</p>
+            <template v-for="(line, i) in section.lines" :key="i">
+              <p v-if="typeof line === 'string'">{{ line }}</p>
+              <p v-else><b>{{ names[line.pair[0]] }}에게 {{ names[line.pair[1]] }}</b> · {{ line.god.reading }}({{ line.god.hanja }})<br>{{ line.text }}</p>
+            </template>
           </section>
         </RewardGate>
 
@@ -120,7 +127,7 @@ async function makeShareFile() {
           <summary>궁합은 이렇게 봤어요</summary>
           <ul>
             <li v-for="line in facts" :key="line">{{ line }}</li>
-            <li>일간끼리 오행이 북돋거나 다잡는지, 천간합인지, 띠와 태어난 날의 지지가 합인지 충인지, 한 사람에게 없는 기운을 다른 사람이 가졌는지를 더하고 빼서 다섯 단계로 나눴어요(앱 규칙).</li>
+            <li>일간끼리 오행이 북돋거나 다잡는지, 천간합인지, 띠와 태어난 날의 지지가 합·충·원진인지, 한 사람에게 없는 기운을 다른 사람이 가졌는지, 태어난 철의 더위와 추위가 맞물리는지, 관계마다 눈여겨보는 별이 있는지를 더하고 빼서 다섯 단계로 나눴어요(앱 규칙). 볼 해의 흐름은 단계에 넣지 않았어요.</li>
           </ul>
         </details>
       </template>
