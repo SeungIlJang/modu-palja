@@ -16,7 +16,8 @@ const people = computed(() => store.people.map(person => ({ ...person, name: dis
 const firstId = () => store.current?.savedId && people.value.some(p => p.id === store.current.savedId) ? store.current.savedId : people.value[0]?.id
 const a = ref(firstId())
 const b = ref(people.value.find(p => p.id !== a.value)?.id)
-const relation = ref('love')
+// 관계는 미리 골라 두지 않는다. 고르기 전에는 결과를 보이지 않는다(보고 싶지 않은 관계의 결과가 먼저 나오지 않게).
+const relation = ref(null)
 // 같은 사람을 두 번 고르면 다른 쪽을 바꿔 준다.
 watch(a, value => { if (value === b.value) b.value = people.value.find(p => p.id !== value)?.id })
 watch(b, value => { if (value === a.value) a.value = people.value.find(p => p.id !== value)?.id })
@@ -29,7 +30,7 @@ const sajuOf = id => {
 }
 const left = computed(() => sajuOf(a.value))
 const right = computed(() => sajuOf(b.value))
-const compat = computed(() => left.value && right.value && a.value !== b.value ? computeCompat(left.value.result, right.value.result, relation.value) : null)
+const compat = computed(() => relation.value && left.value && right.value && a.value !== b.value ? computeCompat(left.value.result, right.value.result, relation.value) : null)
 const facts = computed(() => compat.value ? compatFacts(compat.value, [left.value.name, right.value.name]) : [])
 const subject = computed(() => left.value && right.value ? pairSubject(personKey(left.value.person.input), personKey(right.value.person.input)) : null)
 const sections = computed(() => compat.value ? compat.value.sections.map(section => ({ label: section.label, count: section.lines.length })) : [])
@@ -82,6 +83,8 @@ async function makeShareFile() {
           </div>
         </fieldset>
       </section>
+
+      <p v-if="!relation" class="card state-card" role="status">어떤 사이인지 고르면 궁합이 나와요.</p>
 
       <template v-if="compat">
         <section class="card compat-result">
