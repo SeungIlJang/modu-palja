@@ -1,4 +1,4 @@
-// Captures App Store 6.9-inch screenshots (1320x2868) from the running dev server with headless Edge.
+// Captures App Store screenshots (SHOT_W x SHOT_H points at 3x; default 440x956 = 6.9-inch 1320x2868, 402x874 = 6.3-inch 1206x2622) from the running dev server with headless Edge.
 // The person on screen is a made-up example, so no real person's birth details are needed.
 // Usage: node scripts/store-screenshots.mjs <dev server url> <output dir>
 import { spawn } from 'node:child_process'
@@ -63,7 +63,7 @@ try {
   await send('Runtime.enable')
   await send('Network.enable')
   await send('Network.setCacheDisabled', { cacheDisabled: true })
-  await send('Emulation.setDeviceMetricsOverride', { width: 440, height: 956, deviceScaleFactor: 3, mobile: true })
+  await send('Emulation.setDeviceMetricsOverride', { width: Number(process.env.SHOT_W || 440), height: Number(process.env.SHOT_H || 956), deviceScaleFactor: 3, mobile: true })
   await send('Page.navigate', { url: site })
   await sleep(2000)
   // Start from the example person with the detailed readings already open, as after watching the ad once.
