@@ -19,6 +19,7 @@ const seasons = ['봄', '봄', '봄', '여름', '여름', '여름', '가을', '�
 <template>
   <div class="page tojeong-page">
     <div class="page-heading">
+      <router-link class="back" to="/result">← 결과 홈</router-link>
       <span class="eyebrow">{{ currentResult?.name }}의 토정비결</span>
       <h1>{{ fortuneYearName === '신년' ? '신년 ' : '' }}{{ year }}년 한 해의 괘</h1>
     </div>
