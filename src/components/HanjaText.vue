@@ -10,5 +10,6 @@ const pairs = computed(() => hanjaPairs(props.text, props.reading))
 </script>
 
 <template>
-  <span class="hanja-text" role="text" :aria-label="`${text}(${reading})`"><template v-for="([char, sound], i) in pairs" :key="i"><ruby v-if="sound" aria-hidden="true" lang="zh-Hant">{{ char }}<rt lang="ko">{{ sound }}</rt></ruby><span v-else aria-hidden="true">{{ char }}</span></template></span>
+  <!-- 글자 사이마다 <wbr>: iOS WebKit은 붙어 있는 <ruby> 사이에서 줄을 바꾸지 않아 긴 구절이 카드 밖으로 넘쳤다. -->
+  <span class="hanja-text" role="text" :aria-label="`${text}(${reading})`"><template v-for="([char, sound], i) in pairs" :key="i"><wbr v-if="i > 0"><ruby v-if="sound" aria-hidden="true" lang="zh-Hant">{{ char }}<rt lang="ko">{{ sound }}</rt></ruby><span v-else aria-hidden="true">{{ char }}</span></template></span>
 </template>
